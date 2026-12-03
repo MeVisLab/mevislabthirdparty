@@ -9,7 +9,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "minizip"
-    version = "1.3.2"
+    version = "1.4"
     homepage = "https://zlib.net"
     description = "A Massively Spiffy Yet Delicately Unobtrusive Compression Library"
     license = "Zlib"
@@ -30,16 +30,15 @@ class ConanRecipe(ConanFile):
 
     def source(self):
         v = Version(self.version)
-        vstr = f"{v.major}.{v.minor}" + ("" if v.patch == 0 else f".{v.patch}")
+        vstr = f"{v.major}.{v.minor}" + ("" if v.patch is None or v.patch == 0 else f".{v.patch}")
         get(
             self,
-            sha256="bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+            sha256="02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
             url=f"https://github.com/madler/zlib/releases/download/v{vstr}/zlib-{vstr}.tar.gz",
             strip_root=True,
         )
         patch(self, patch_file="patches/001-debug_postfix.patch")
-        patch(self, patch_file="patches/002-minizip_includedir.patch")
-        patch(self, patch_file="patches/003-iowin32.patch")
+        patch(self, patch_file="patches/002-soversion.patch")
 
     def generate(self):
         tc = CMakeToolchain(self)

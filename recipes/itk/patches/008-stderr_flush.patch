@@ -1,0 +1,12 @@
+diff --git a/Modules/Core/Common/src/itkOutputWindow.cxx b/Modules/Core/Common/src/itkOutputWindow.cxx
+index 776914d..b75d35b 100644
+--- a/Modules/Core/Common/src/itkOutputWindow.cxx
++++ b/Modules/Core/Common/src/itkOutputWindow.cxx
+@@ -98,6 +98,7 @@ OutputWindow::DisplayText(const char * txt)
+ {
+   std::lock_guard<std::mutex> cerrLock(m_cerrMutex);
+   std::cerr << txt;
++  std::flush(std::cerr);
+   if (m_PromptUser)
+   {
+     char c = 'n';

@@ -8,7 +8,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "c-blosc"
-    version = "1.21.6"
+    version = "1.21.7"
     homepage = "https://www.blosc.org"
     description = "An extremely fast, multi-threaded, meta-compressor library"
     license = "BSD-3-Clause"
@@ -32,7 +32,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="9fcd60301aae28f97f1301b735f966cc19e7c49b6b4321b839b4579a0c156f38",
+            sha256="3c81252accfeeabd236fa219a8bf564c4feed9feb7a3291c227b03a00adb976f",
             url=f"https://github.com/Blosc/c-blosc/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index e103c40..c338b31 100644
+index 2ccbab9..135d8cc 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -151,7 +151,6 @@ set(ZLIB_SRCS
+@@ -235,7 +235,6 @@ set(ZLIB_SRCS
  
  if(WIN32)
      set(zlib_static_suffix "s")
@@ -11,10 +11,10 @@ index e103c40..c338b31 100644
  
  if(ZLIB_BUILD_SHARED)
 diff --git a/contrib/ada/CMakeLists.txt b/contrib/ada/CMakeLists.txt
-index b7a2e4d..74a9402 100644
+index 4b714f9..bf1a5dd 100644
 --- a/contrib/ada/CMakeLists.txt
 +++ b/contrib/ada/CMakeLists.txt
-@@ -15,7 +15,6 @@ option(ZLIB_ADA_BUILD_TESTING "Enable building tests for ada bindings library" O
+@@ -22,7 +22,6 @@ option(ZLIB_ADA_BUILD_TESTING "Enable building tests for ada bindings library" O
  
  if(WIN32 OR CYGWIN)
      set(zlib_Ada_static_suffix "s")
@@ -23,50 +23,62 @@ index b7a2e4d..74a9402 100644
  
  if(NOT DEFINED ZLIB_BUILD_ADA)
 diff --git a/contrib/blast/CMakeLists.txt b/contrib/blast/CMakeLists.txt
-index 9b20fda..3917cff 100644
+index 8684c7d..abe798e 100644
 --- a/contrib/blast/CMakeLists.txt
 +++ b/contrib/blast/CMakeLists.txt
-@@ -17,7 +17,6 @@ include(CMakePackageConfigHelpers)
+@@ -24,7 +24,6 @@ include(CMakePackageConfigHelpers)
  
  if(WIN32 OR CYGWIN)
-     set(zlibblast_static_suffix "s")
+     set(${ZLIB_CONTRIB_PREFIX}blast_static_suffix "s")
 -    set(CMAKE_DEBUG_POSTFIX "d")
      set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
  endif(WIN32 OR CYGWIN)
  
 diff --git a/contrib/iostream3/CMakeLists.txt b/contrib/iostream3/CMakeLists.txt
-index e2ac480..d37a132 100644
+index 7631a25..a0394ae 100644
 --- a/contrib/iostream3/CMakeLists.txt
 +++ b/contrib/iostream3/CMakeLists.txt
-@@ -29,7 +29,6 @@ endif(NOT DEFINED ZLIB_BUILD_IOSTREAM3)
+@@ -36,7 +36,6 @@ endif(NOT DEFINED ZLIB_BUILD_IOSTREAM3)
  
  if(WIN32 OR CYGWIN)
-     set(zlibIOStream3_static_suffix "s")
+     set(${ZLIB_CONTRIB_PREFIX}IOStream3_static_suffix "s")
 -    set(CMAKE_DEBUG_POSTFIX "d")
+     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
  endif(WIN32 OR CYGWIN)
  
- 
 diff --git a/contrib/minizip/CMakeLists.txt b/contrib/minizip/CMakeLists.txt
-index 80ccf99..0f36e3c 100644
+index 6a18fa2..e45a8a9 100644
 --- a/contrib/minizip/CMakeLists.txt
 +++ b/contrib/minizip/CMakeLists.txt
-@@ -130,7 +130,6 @@ set(MINIUNZIP_HDRS
+@@ -149,7 +149,6 @@ configure_file(${minizip_SOURCE_DIR}/minizip.pc.txt ${LIBMINIZIP_PC} @ONLY)
  
  if(WIN32 OR CYGWIN)
      set(minizip_static_suffix "s")
 -    set(CMAKE_DEBUG_POSTFIX "d")
+     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
  endif(WIN32 OR CYGWIN)
  
- if(MINIZIP_BUILD_SHARED)
 diff --git a/contrib/puff/CMakeLists.txt b/contrib/puff/CMakeLists.txt
-index 8e077c1..5f7b05f 100644
+index bea9820..83466a5 100644
 --- a/contrib/puff/CMakeLists.txt
 +++ b/contrib/puff/CMakeLists.txt
-@@ -29,7 +29,6 @@ endif(NOT DEFINED ZLIB_BUILD_PUFF)
+@@ -37,7 +37,6 @@ endif(NOT DEFINED ZLIB_BUILD_PUFF)
  
  if(WIN32 OR CYGWIN)
-     set(zlibpuff_static_suffix "s")
+     set(puff_static_suffix "s")
 -    set(CMAKE_DEBUG_POSTFIX "d")
+     set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
  endif(WIN32 OR CYGWIN)
  
- if(ZLIB_PUFF_BUILD_TESTING)
+diff --git a/contrib/zlib1-dll/CMakeLists.txt b/contrib/zlib1-dll/CMakeLists.txt
+index 8fe4e4a..fd18c50 100644
+--- a/contrib/zlib1-dll/CMakeLists.txt
++++ b/contrib/zlib1-dll/CMakeLists.txt
+@@ -12,7 +12,6 @@ project(
+ # ============================================================================
+ 
+ if(WIN32)
+-    set(CMAKE_DEBUG_POSTFIX "d")
+ else(WIN32)
+     message(FATAL_ERROR "This creates zlib1.<DLL>, Nothing else")
+ endif(WIN32)

@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 265fff9..a48e49b 100644
+index cdfa7ab..8779db9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -206,7 +206,7 @@ if(CMAKE_INSTALL_PREFIX STREQUAL "${CMAKE_INSTALL_DEFAULT_PREFIX}")
+@@ -202,7 +202,7 @@ if(CMAKE_INSTALL_PREFIX STREQUAL "${CMAKE_INSTALL_DEFAULT_PREFIX}")
    endif()
  endif()
  

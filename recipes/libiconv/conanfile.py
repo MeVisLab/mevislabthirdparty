@@ -13,7 +13,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "libiconv"
-    version = "1.19"
+    version = "1.19.1"
     homepage = "https://www.gnu.org/software/libiconv"
     description = "Internationalization support library"
     license = "LGPL-2.1-or-later"
@@ -36,7 +36,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6",
+            sha256="9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
             url=f"https://ftp.gnu.org/pub/gnu/libiconv/libiconv-{self.version}.tar.gz",
             strip_root=True,
         )

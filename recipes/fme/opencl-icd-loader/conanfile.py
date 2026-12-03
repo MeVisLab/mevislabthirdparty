@@ -8,7 +8,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "opencl-icd-loader"
-    version = "2025.07.22"
+    version = "2026.05.29"
     homepage = "https://github.com/KhronosGroup/OpenCL-ICD-Loader"
     description = "OpenCL ICD Loader"
     license = "Apache-2.0"
@@ -31,7 +31,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="dff7a0b11ad5b63a669358e3476e3dc889a4a361674e5b69b267b944d0794142",
+            sha256="48fd0c5181db7cd046f4f731d5955694892e10998d49d09ee0d997e7e04fd939",
             url=f"https://github.com/KhronosGroup/OpenCL-ICD-Loader/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

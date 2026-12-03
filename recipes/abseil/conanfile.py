@@ -11,7 +11,7 @@ required_conan_version = ">=2.2.2"
 class ConanRecipe(ConanFile):
     name = "abseil"
     # when updating this, check with FME that it does not cause problems with their thirdparty builds
-    version = "20250127.1"
+    version = "20250127.2"
     homepage = "https://abseil.io"
     description = "Collection of C++ libraries from Google"
     license = "Apache-2.0"
@@ -27,7 +27,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="b396401fd29e2e679cace77867481d388c807671dc2acc602a0259eeb79b7811",
+            sha256="f5a67394128fb4d9a18124820026014591942d9c882d9055d4d2412b13bf1c91",
             url=f"https://github.com/abseil/abseil-cpp/archive/refs/tags/{self.version}.tar.gz",
             strip_root=True,
         )
@@ -61,7 +61,9 @@ class ConanRecipe(ConanFile):
         targets_file = os.path.join(self.package_folder, "lib", "cmake", "absl", "abslTargets.cmake")
         abs_target_content = load(self, targets_file).replace("\r\n", "\n")
 
-        cmake_functions = re.findall(r"(?P<func>add_library|set_target_properties)[\n|\s]*\([\n|\s]*(?P<args>[^)]*)\)", abs_target_content)
+        cmake_functions = re.findall(
+            r"(?P<func>add_library|set_target_properties)[\n|\s]*\([\n|\s]*(?P<args>[^)]*)\)", abs_target_content
+        )
         for cmake_function_name, cmake_function_args in cmake_functions:
             cmake_function_args = re.split(r"[\s|\n]+", cmake_function_args, maxsplit=2)
             cmake_imported_target_name = cmake_function_args[0]
@@ -86,7 +88,9 @@ class ConanRecipe(ConanFile):
                         values_list = target_property[1].replace('"', "").split(";")
                         for dependency in values_list:
                             if dependency.startswith("absl::"):  # abseil targets
-                                components[potential_lib_name].setdefault("requires", []).append(dependency.replace("absl::", "absl_"))
+                                components[potential_lib_name].setdefault("requires", []).append(
+                                    dependency.replace("absl::", "absl_")
+                                )
                             else:
                                 if self.settings.os == "Linux":
                                     if dependency == "Threads::Threads":
@@ -98,7 +102,9 @@ class ConanRecipe(ConanFile):
                                 elif self.settings.os == "Windows":
                                     for system_lib in ["bcrypt", "advapi32", "dbghelp"]:
                                         if system_lib in dependency:
-                                            components[potential_lib_name].setdefault("system_libs", []).append(system_lib)
+                                            components[potential_lib_name].setdefault("system_libs", []).append(
+                                                system_lib
+                                            )
                     elif property_type == "INTERFACE_COMPILE_DEFINITIONS":
                         values_list = target_property[1].replace('"', "").split(";")
                         for definition in values_list:

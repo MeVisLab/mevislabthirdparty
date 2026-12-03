@@ -74,6 +74,8 @@ class ConanRecipe(ConanFile):
         tc.variables["jbig"] = False
         tc.variables["jpeg"] = True
         tc.variables["jpeg12"] = False
+        tc.variables["lerc"] = False
+        tc.variables["libdeflate"] = False
         tc.variables["lzma"] = True
         tc.variables["webp"] = True
         tc.variables["zlib"] = True

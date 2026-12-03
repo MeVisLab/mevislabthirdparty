@@ -130,6 +130,9 @@ class ConanRecipe(ConanFile):
             # Avoid WINAPI mismatch in boost::log:
             self.cpp_info.components["headers"].defines.append("BOOST_ALL_NO_LIB")
 
+        if self.settings.os == "Windows":
+            self.cpp_info.components["headers"].defines.append("BOOST_USE_WINAPI_VERSION=0x0A00")
+
         # Boost::boost is an alias of Boost::headers
         self.cpp_info.components["_boost_cmake"].requires = ["headers"]
 
@@ -252,6 +255,9 @@ class ConanRecipe(ConanFile):
         if is_msvc(self):
             # Avoid WINAPI mismatch in boost::log:
             flags.append("runtime-link=shared")
+
+        if self.settings.os == "Windows":
+            flags.append("define=BOOST_USE_WINAPI_VERSION=0x0A00")
 
         flags.append("threading=multi")
         flags.append("link=shared")

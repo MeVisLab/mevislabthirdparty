@@ -14,7 +14,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "opencv"
-    version = "4.13.0"
+    version = "4.14.0"
     homepage = "https://opencv.org"
     description = "OpenCV is an open source computer vision and machine learning software library"
     license = "Apache-2.0"
@@ -61,7 +61,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d",
+            sha256="ee8fb9b30eb60850431b4656447080e3737b56e45719c92b67f245950609f86e",
             url=f"https://github.com/opencv/opencv/archive/{self.version}.tar.gz",
             strip_root=True,
         )

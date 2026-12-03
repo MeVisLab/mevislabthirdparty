@@ -11,7 +11,7 @@ class ConanRecipe(ConanFile):
     name = "singleapplication"
     # The latest version (3.5.4) has the license slightly changed and no needed new features.
     # In case we want to use a newer version, we also have to handle the new license.
-    version = "3.5.3"
+    version = "3.5.6"
     homepage = "https://github.com/itay-grudev/SingleApplication"
     description = "Replacement of QtSingleApplication for Qt 5 and Qt 6"
     license = "MIT"
@@ -22,7 +22,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="ec8a68a24da974397668370a5a9d1fe281bfcbd7390ed1b14642921634f1881f",
+            sha256="bf84354502891312114af4ec09de12582f1e1287ac908bc468aed028d5a12f3a",
             url=f"https://github.com/itay-grudev/SingleApplication/archive/refs/tags/v{self.version}.zip",
             strip_root=True,
         )

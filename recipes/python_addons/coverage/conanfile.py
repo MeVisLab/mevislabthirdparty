@@ -6,7 +6,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "coverage"
-    version = "7.14.3"
+    version = "7.17.5"
     homepage = "https://coverage.readthedocs.io"
     description = "Coverage.py is a tool for measuring code coverage of Python programs"
     license = "Apache-2.0"
@@ -27,7 +27,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="31129e0aae04fb00568a24251a5e6a589ddb556321f277ff64125873f05042dd",
+            sha256="0b6ccff4d6ab32c270335fb821f9dc8bc4e5e9bdc221cb99ca1e9ddba39ff284",
             url=f"https://github.com/nedbat/coveragepy/archive/refs/tags/{self.version}.tar.gz",
             strip_root=True,
         )

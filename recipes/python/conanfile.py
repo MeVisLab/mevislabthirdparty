@@ -18,7 +18,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "python"
-    version = "3.13.14"
+    version = "3.13.18"
     homepage = "https://www.python.org"
     description = "An interpreted, interactive, object-oriented programming language"
     license = "Python-2.0"
@@ -71,7 +71,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="5ae535a36af0ebca6fca176ecb8197f5db9c1cb8c8f0cd12cdf1787046db1f41",
+            sha256="99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a",
             url=f"https://www.python.org/ftp/python/{self.version}/Python-{self.version}.tgz",
             strip_root=True,
         )
@@ -226,10 +226,11 @@ class ConanRecipe(ConanFile):
                 for name in ["MeVisPythonW_d", "python3w", "python3w_d", "pythonw"]:
                     shutil.copy(src=python_exe, dst=os.path.join(self.package_folder, f"{name}.exe"))
                 v = Version(self.version)
-                shutil.copy(
-                    src=os.path.join(self.package_folder, "libs", f"python{v.major}{v.minor}_d.lib"),
-                    dst=os.path.join(self.package_folder, "libs", f"python{v.major}{v.minor}.lib"),
-                )
+                for library in [f"python{v.major}{v.minor}", f"python{v.major}"]:
+                    shutil.copy(
+                        src=os.path.join(self.package_folder, "libs", f"{library}_d.lib"),
+                        dst=os.path.join(self.package_folder, "libs", f"{library}.lib"),
+                    )
             else:
                 python_exe = os.path.join(self.package_folder, "python.exe")
                 for name in ["python3", "MeVisPython"]:

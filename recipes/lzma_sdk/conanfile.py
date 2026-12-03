@@ -9,7 +9,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "lzma_sdk"
-    version = "26.02"
+    version = "26.06"
     description = "LZMA SDK"
     homepage = "https://7-zip.de/sdk.html"
     license = "LZMA-SDK-9.22"
@@ -29,7 +29,7 @@ class ConanRecipe(ConanFile):
         minor = f"{v.minor}".zfill(2)
         get(
             self,
-            sha256="7e5600ad0b21918bc41803bd84d0c2967e097fb7fbaa2e7aeb90beeb1121e54b",
+            sha256="63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa",
             url=f"https://github.com/ip7z/7zip/archive/refs/tags/{v.major}.{minor}.tar.gz",
             strip_root=True,
         )

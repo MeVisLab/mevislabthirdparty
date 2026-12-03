@@ -10,7 +10,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "dcmtk"
-    version = "3.7.0"
+    version = "3.7.1"
     description = "The DICOM Toolkit"
     license = "BSD-3-Clause"
     homepage = "https://dicom.offis.de/dcmtk.php.en"
@@ -33,7 +33,7 @@ class ConanRecipe(ConanFile):
         v = Version(self.version)
         get(
             self,
-            sha256="f103df876040a4f904f01d2464f7868b4feb659d8cd3f46a5f1f61aa440be415",
+            sha256="eb8ea1ae79a8423033efec28ebb2306a2bbb9d59bad1c6e529f3d50015276afc",
             url=f"https://dicom.offis.de/download/dcmtk/dcmtk{v.major}{v.minor}{v.patch}/dcmtk-{self.version}.tar.gz",
             strip_root=True,
         )

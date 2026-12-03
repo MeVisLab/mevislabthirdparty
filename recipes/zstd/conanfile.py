@@ -11,7 +11,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "zstd"
-    version = "1.5.7"
+    version = "1.6.0"
     homepage = "https://facebook.github.io/zstd"
     description = "Zstandard - Fast real-time compression algorithm"
     license = "BSD-3-Clause"
@@ -28,7 +28,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="7897bc5d620580d9b7cd3539c44b59d78f3657d33663fe97a145e07b4ebd69a4",
+            sha256="0294cd016b19b32f063fea37fac182083ebcc3d0c92229afe968b1b646588e79",
             url=f"https://github.com/facebook/zstd/archive/v{self.version}.zip",
             destination=self.source_folder,
             strip_root=True,

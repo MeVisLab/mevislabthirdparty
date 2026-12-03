@@ -1,8 +1,8 @@
 diff --git a/dcmdata/libsrc/dcuid.cc b/dcmdata/libsrc/dcuid.cc
-index be463a8..80f8a74 100644
+index 9d544cd..96ca395 100644
 --- a/dcmdata/libsrc/dcuid.cc
 +++ b/dcmdata/libsrc/dcuid.cc
-@@ -1864,9 +1864,20 @@ static long gethostid(void)
+@@ -1877,9 +1877,20 @@ static long gethostid(void)
      /* concatenate the host specific elements and compute a 32-bit checksum */
      crc.addBlock(&result /*ip address*/, OFstatic_cast(unsigned long, sizeof(result)));
      // add the MAC addresses of all adapters

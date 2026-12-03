@@ -9,7 +9,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "onetbb"
-    version = "2022.3.0"
+    version = "2023.2.0"
     license = "Apache-2.0"
     homepage = "https://oneapi-src.github.io/oneTBB/"
     description = (
@@ -26,7 +26,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a",
+            sha256="80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c",
             url=f"https://github.com/oneapi-src/oneTBB/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )
@@ -37,6 +37,7 @@ class ConanRecipe(ConanFile):
         tc.variables["TBB_EXAMPLES"] = False
         tc.variables["TBB_STRICT"] = False
         tc.variables["TBB_DISABLE_HWLOC_AUTOMATIC_SEARCH"] = True
+        tc.variables["TCM_BUILD"] = False
         tc.variables["CMAKE_INSTALL_RPATH"] = "$ORIGIN;$ORIGIN/../lib"
         tc.generate()
 

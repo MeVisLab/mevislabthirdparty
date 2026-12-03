@@ -3,6 +3,7 @@ from pathlib import Path
 
 from conan import ConanFile
 from conan.errors import ConanException
+from conan.tools.env import Environment
 from conan.tools.files import get, copy, rmdir
 from conan.tools.microsoft import MSBuildToolchain
 
@@ -46,6 +47,26 @@ class ConanRecipe(ConanFile):
             tc = MSBuildToolchain(self)
             tc.generate()
         super().generate()
+
+    def build(self):
+        if self.settings.build_type == "Debug" and self.settings.os == "Windows":
+            # convince Meson to do the right thing:
+            env = Environment()
+            # Meson tries to link python313_d.lib without providing a lib path 
+            # (this was caused by us linking against the Debug MSVC runtime, otherwise it links without problems)
+            # the following seems to be the only way to provide the path:
+            extra_libdirs = self.dependencies["python"].cpp_info.libdirs
+            env.append("LDFLAGS", f'/LIBPATH:"{extra_libdirs[0]}"', separator=" ")
+            with env.vars(self).apply():
+                self.default_build(
+                    # override default values:
+                    config_settings=[
+                        "setup-args=-Dbuildtype=debug",
+                        "setup-args=-Db_vscrt=from_buildtype",
+                    ]
+                )
+        else:
+            self.default_build()
 
     def package(self):
         self.default_package()

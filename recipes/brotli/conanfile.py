@@ -8,7 +8,7 @@ required_conan_version = ">=2.2.2"
 
 class ConanRecipe(ConanFile):
     name = "brotli"
-    version = "1.2.0"
+    version = "1.2.1"
     homepage = "https://github.com/google/brotli"
     description = "Generic-purpose lossless compression algorithm"
     license = "MIT"
@@ -26,7 +26,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+            sha256="98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f",
             url=f"https://github.com/google/brotli/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

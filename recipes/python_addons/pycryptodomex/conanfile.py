@@ -9,7 +9,7 @@ required_conan_version = ">=2.2.2"
 class ConanRecipe(ConanFile):
     name = "pycryptodomex"
     display_name = "PyCryptodome"
-    version = "3.23.0"
+    version = "3.24.2"
     homepage = "https://www.pycryptodome.org"
     description = "PyCryptodome is a self-contained Python package of low-level cryptographic primitives"
     license = "BSD-2-Clause"
@@ -30,7 +30,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="d3e12d349f62a8c3bd2e7056e2eea925abcfcdd9e2b07bff091bcc05837ac869",
+            sha256="856fd601df1fd3479c76022b54280f50e6da174292d2e995e3080db605446f3e",
             url=f"https://github.com/Legrandin/pycryptodome/archive/refs/tags/v{self.version}x.tar.gz",
             strip_root=True,
         )

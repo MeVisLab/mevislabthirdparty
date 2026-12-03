@@ -1,8 +1,8 @@
 diff --git a/src/meson.build b/src/meson.build
-index a92e46f..ad57375 100644
+index 691f9b9..3cac9d1 100644
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -653,7 +653,14 @@ endif
+@@ -666,7 +666,14 @@ endif
  
  darwin_versions = [hb_version_int, '@0@.0.0'.format(hb_version_int)]
  
@@ -18,7 +18,7 @@ index a92e46f..ad57375 100644
    include_directories: incconfig,
    dependencies: harfbuzz_deps,
    cpp_args: cpp_args + extra_hb_cpp_args,
-@@ -679,7 +686,7 @@ if not get_option('subset').disabled()
+@@ -692,7 +699,7 @@ if not get_option('subset').disabled()
        output: 'harfbuzz-subset.def')
    defs_list += [harfbuzz_subset_def]
  
@@ -27,30 +27,30 @@ index a92e46f..ad57375 100644
      include_directories: incconfig,
      dependencies: common_harfbuzz_deps,
      link_with: [libharfbuzz],
-@@ -865,7 +872,7 @@ if conf.get('HAVE_CAIRO', 0) == 1
+@@ -931,7 +938,7 @@ if conf.get('HAVE_CAIRO', 0) == 1
  
    cairo_dep = dependency('cairo')
  
 -  libharfbuzz_cairo = library('harfbuzz-cairo', hb_cairo_sources,
 +  libharfbuzz_cairo = library('harfbuzz-cairo' + suffix, hb_cairo_sources,
      include_directories: incconfig,
-     dependencies: [m_dep, cairo_dep],
+     dependencies: common_harfbuzz_deps + [cairo_dep],
      link_with: [libharfbuzz],
-@@ -986,7 +993,7 @@ if have_icu and not have_icu_builtin
+@@ -1111,7 +1118,7 @@ if have_icu and not have_icu_builtin
      output: 'harfbuzz-icu.def')
    defs_list += [harfbuzz_icu_def]
  
 -  libharfbuzz_icu = library('harfbuzz-icu', [hb_icu_sources, hb_icu_headers],
 +  libharfbuzz_icu = library('harfbuzz-icu' + suffix, [hb_icu_sources, hb_icu_headers],
      include_directories: incconfig,
-     dependencies: icu_dep,
+     dependencies: [thread_dep, icu_dep],
      link_with: [libharfbuzz],
-@@ -1150,7 +1157,7 @@ if have_gobject
+@@ -1304,7 +1311,7 @@ if have_gobject
      output: 'harfbuzz-gobject.def')
    defs_list += [harfbuzz_gobject_def]
  
 -  libharfbuzz_gobject = library('harfbuzz-gobject', [hb_gobject_sources, gobject_enums_c, gobject_enums_h],
 +  libharfbuzz_gobject = library('harfbuzz-gobject' + suffix, [hb_gobject_sources, gobject_enums_c, gobject_enums_h],
      include_directories: incconfig,
-     dependencies: [glib_dep, gobject_dep],
+     dependencies: [thread_dep, glib_dep, gobject_dep],
      link_with: [libharfbuzz],
