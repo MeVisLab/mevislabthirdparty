@@ -8,7 +8,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "7zip"
-    version = "26.04"
+    version = "26.06"
     license = "LGPL-2.1-or-later AND BSD-3-Clause"
     homepage = "https://www.7-zip.org"
     description = "7-Zip file archiver and LZMA SDK"
@@ -26,7 +26,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="48fdc6dfe879ee2db867bb07f19c4a9406bfea01d51f48785b6c7a137881e25c",
+            sha256="63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa",
             url=f"https://github.com/ip7z/7zip/archive/refs/tags/{self.version}.tar.gz",
             strip_root=True,
         )

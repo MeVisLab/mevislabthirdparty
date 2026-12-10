@@ -6,7 +6,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "sqlalchemy"
-    version = "2.1.3"
+    version = "2.1.9"
     homepage = "https://www.sqlalchemy.org"
     description = (
         "SQLAlchemy is the Python SQL toolkit and Object Relational Mapper "
@@ -30,7 +30,7 @@ class ConanRecipe(ConanFile):
         version = self.version.replace(".", "_")
         get(
             self,
-            sha256="d22b3162f6e6180baeae1fb54c6568e4730c6e30145ef4dfeb23c0c1a4a08fa3",
+            sha256="1e98647bf1ed958548baecf9d45ac089b34948f1c40ed159c9b91e9027642fbf",
             url=f"https://github.com/sqlalchemy/sqlalchemy/archive/refs/tags/rel_{version}.tar.gz",
             strip_root=True,
         )

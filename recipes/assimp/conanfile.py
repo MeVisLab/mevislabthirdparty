@@ -9,7 +9,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "assimp"
-    version = "6.0.5"
+    version = "6.0.6"
     homepage = "https://www.assimp.org"
     description = "library to import and export various 3d-model-formats including scene-post-processing to generate missing render data"
     license = "BSD-3-Clause"
@@ -22,16 +22,30 @@ class ConanRecipe(ConanFile):
 
     def requirements(self):
         self.requires("zlib/[>=1.2.13]")
+        self.requires("minizip/[>=1.3]")
+        self.requires("pugixml/[>=1.15]", transitive_headers=True)
 
     def source(self):
         get(
             self,
-            sha256="89e477e89df739ecc7dd21874897ac2e70c8944eb1074fbdbbdbf4dd2de6a403",
+            sha256="951667a2d0f2068456a34ef017645d82e0f3d0eabc36440384fbe3054f665407",
             url=f"https://github.com/assimp/assimp/archive/v{self.version}.zip",
             strip_root=True,
         )
         patch(self, patch_file="patches/001-no_pkgconfig_minizip.patch")
         patch(self, patch_file="patches/002-zlib_names.patch")
+        patch(
+            self,
+            patch_file="patches/003-minizip.patch",
+            patch_description="Use the minizip package instead of the bundled copy",
+        )
+        rmdir(self, os.path.join(self.source_folder, "contrib", "unzip"))
+        patch(
+            self,
+            patch_file="patches/004-pugixml.patch",
+            patch_description="Use the pugixml package instead of the bundled copy",
+        )
+        rmdir(self, os.path.join(self.source_folder, "contrib", "pugixml"))
 
     def generate(self):
         tc = CMakeToolchain(self)
@@ -51,6 +65,9 @@ class ConanRecipe(ConanFile):
             tc.preprocessor_definitions["NOMINMAX"] = 1
         tc.cache_variables["CMAKE_POLICY_DEFAULT_CMP0077"] = "NEW"  # to avoid warnings
 
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
+            tc.variables["CMAKE_C_VISIBILITY_PRESET"] = "hidden"
         tc.generate()
 
         cd = CMakeDeps(self)

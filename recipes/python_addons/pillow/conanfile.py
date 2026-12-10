@@ -79,6 +79,8 @@ class ConanRecipe(ConanFile):
         env = Environment()
         env.define("PKG_CONFIG", "invalid-command")  # FIXME hack to not use pkg-config on linux
         is_win = self.settings.os == "Windows"
+        if self.settings.os == "Linux":
+            env.append("LDFLAGS", "-Wl,--exclude-libs,ALL")
         if self.settings.build_type == "Debug":
             if is_win:
                 # disable flaky multithreaded debug build under Windows

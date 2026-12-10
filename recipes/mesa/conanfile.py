@@ -11,7 +11,7 @@ required_conan_version = ">=2.32.0"
 class ConanRecipe(ConanFile):
     name = "mesa"
     display_name = "Mesa"
-    version = "26.2.4"
+    version = "26.2.8"
     homepage = "https://mesa3d.org"
     description = "an open source software implementation of OpenGL, Vulkan, and other graphics API specifications"
     license = "MIT"
@@ -67,7 +67,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="bce5f7fbebb934373b86c999a064d52fb5065878dc57f287f95346648ec832e9",
+            sha256="58878dbad3a4bf7ec29639f5db8e2905631a52169729282a2f2614adf3cecbcf",
             url=f"https://mesa.freedesktop.org/archive/mesa-{self.version}.tar.xz",
             strip_root=True,
         )

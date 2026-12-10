@@ -5,6 +5,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 include(CheckCXXCompilerFlag)
 check_cxx_compiler_flag(-fvisibility=hidden HAVE_VISIBILITY)
+set(HUNSPELL_STATIC_ONLY 0)
 configure_file(src/src/hunspell/hunvisapi.h.in hunvisapi.h @ONLY)
 
 set(HUNSPELL_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})

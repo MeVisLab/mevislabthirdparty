@@ -27,11 +27,17 @@ class ConanRecipe(ConanFile):
             strip_root=True,
         )
         patch(self, patch_file="patches/001-minimum_cmake_version.patch")
+        patch(
+            self,
+            patch_file="patches/002-link_igtlutil.patch",
+            patch_description="Link OpenIGTLink against igtlutil instead of compiling its sources a second time",
+        )
 
     def generate(self):
         tc = CMakeToolchain(self)
         tc.variables["CMAKE_DEBUG_POSTFIX"] = "_d"
         tc.variables["BUILD_SHARED_LIBS"] = True
+        tc.variables["CMAKE_INSTALL_RPATH"] = "$ORIGIN;$ORIGIN/../lib"
         tc.variables["BUILD_TESTING"] = False
         tc.variables["CMAKE_CXX_VISIBILITY_PRESET"] = "default"
         tc.variables["CMAKE_C_VISIBILITY_PRESET"] = "default"

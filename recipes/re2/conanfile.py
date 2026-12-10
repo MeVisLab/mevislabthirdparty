@@ -1,6 +1,6 @@
 from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
-from conan.tools.files import copy, get, rmdir, collect_libs
+from conan.tools.files import copy, get, patch, rmdir, collect_libs
 import os
 
 required_conan_version = ">=2.32.0"
@@ -14,6 +14,7 @@ class ConanRecipe(ConanFile):
     license = "BSD-3-Clause"
     package_type = "shared-library"
     settings = "os", "arch", "compiler", "build_type"
+    exports_sources = ["patches/*"]
 
     def requirements(self):
         self.requires("abseil/[>=20230802.1]", transitive_headers=True)
@@ -29,6 +30,11 @@ class ConanRecipe(ConanFile):
             url=f"https://github.com/google/re2/archive/{year}-{month}-{day}.tar.gz",
             strip_root=True,
         )
+        patch(
+            self,
+            patch_file="patches/001-std_call_once.patch",
+            patch_description="Use std::call_once in the public header to keep abseil out of the library interface",
+        )
 
     def generate(self):
         deps = CMakeDeps(self)
@@ -38,6 +44,8 @@ class ConanRecipe(ConanFile):
         tc.variables["BUILD_SHARED_LIBS"] = True
         tc.variables["RE2_BUILD_TESTING"] = False
         tc.variables["CMAKE_INSTALL_RPATH"] = "$ORIGIN;$ORIGIN/../lib"
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
     def build(self):
@@ -62,5 +70,6 @@ class ConanRecipe(ConanFile):
         self.cpp_info.set_property("cmake_config_version_compat", "AnyNewerVersion")
         self.cpp_info.set_property("pkg_config_name", "re2")
         self.cpp_info.libs = collect_libs(self)
+        self.cpp_info.requires = ["abseil::absl_config"]
         if self.settings.os == "Linux":
             self.cpp_info.system_libs = ["m", "pthread"]

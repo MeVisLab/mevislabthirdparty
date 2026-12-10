@@ -30,7 +30,7 @@ target_link_libraries(QHttpServer PUBLIC Qt::Core Qt::Network)
 if(WIN32)
   target_compile_definitions(QHttpServer PRIVATE $<BUILD_INTERFACE:QHTTPSERVER_EXPORT>)
 else()
-  set_target_properties(QHttpServer PROPERTIES C_VISIBILITY_PRESET default)
+  set_target_properties(QHttpServer PROPERTIES C_VISIBILITY_PRESET hidden)
   set_target_properties(QHttpServer PROPERTIES CXX_VISIBILITY_PRESET default)
 endif()
 

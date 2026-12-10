@@ -9,7 +9,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "cutlass"
-    version = "4.8.0"
+    version = "4.8.1"
     homepage = "https://github.com/NVIDIA/cutlass"
     description = "CUDA Templates for High-Performance Linear Algebra"
     license = "BSD-3-Clause"
@@ -30,7 +30,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="b7bb2ba0473a5a5d699c62e5feb42caa11cb109ec58ba82ca458af9cd139f39b",
+            sha256="71fc2892e8bcd929398b5aa72e3393af1bad0cae9814cd75661ca88e688c2159",
             url=f"https://github.com/NVIDIA/cutlass/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

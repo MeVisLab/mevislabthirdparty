@@ -1,5 +1,4 @@
 from conan import ConanFile
-from conan.tools.system import package_manager
 
 required_conan_version = ">=2.32.0"
 
@@ -41,10 +40,3 @@ class ConanRecipe(ConanFile):
         if self.settings.os == "Linux":
             self.qt_feature["alsa"] = True
             self.qt_feature["gstreamer"] = True
-
-    def system_requirements(self):
-        super().system_requirements()
-        apt = package_manager.Apt(self)
-        apt.install(
-            ["libgstreamer1.0-dev", "libgstreamer-plugins-base1.0-dev", "libgstreamer-plugins-bad1.0-dev"], update=True
-        )

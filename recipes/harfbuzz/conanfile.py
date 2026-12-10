@@ -12,7 +12,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "harfbuzz"
-    version = "14.6.0"
+    version = "15.2.0"
     homepage = "http://harfbuzz.org"
     description = "An OpenType text shaping engine"
     license = "MIT"
@@ -34,7 +34,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="d07a007327277708a2a73ae437887cdbaf282937f6d03ca5467723e9099af586",
+            sha256="e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
             url=f"https://github.com/harfbuzz/harfbuzz/releases/download/{self.version}/harfbuzz-{self.version}.tar.xz",
             strip_root=True,
         )
@@ -49,6 +49,7 @@ class ConanRecipe(ConanFile):
             {
                 "benchmark": "disabled",
                 "cairo": "disabled",
+                "chafa": "disabled",
                 "directwrite": "disabled",
                 "docs": "disabled",
                 "freetype": "enabled",
@@ -56,6 +57,7 @@ class ConanRecipe(ConanFile):
                 "glib": "disabled",
                 "gobject": "disabled",
                 "gpu": "disabled",
+                "gpu_demo": "disabled",
                 "icu_builtin": "false",
                 "icu": "disabled",
                 "introspection": "disabled",

@@ -263,6 +263,8 @@ class ConanRecipe(ConanFile):
         if self.settings.os == "Windows":
             python_libs = os.path.join(self.mlab_build_path, "libs").replace("\\", "/")
             tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = f"/LIBPATH:{python_libs}"
+        elif self.settings.os == "Linux":
+            tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = "-Wl,-z,noexecstack"
         numpy_include_dir = self.dependencies["numpy"].cpp_info.includedirs[0]
         tc.variables["Python_NumPy_INCLUDE_DIR"] = numpy_include_dir.replace("\\", "/")
         tc.variables["BUILD_SHARED_LIBS"] = True

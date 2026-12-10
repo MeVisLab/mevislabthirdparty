@@ -75,6 +75,8 @@ class ConanRecipe(ConanFile):
         tc.variables["OPENVDB_BUILD_HOUDINI_SOPS"] = False
         tc.variables["OPENVDB_BUILD_MAYA_PLUGIN"] = False
         tc.variables["OPENVDB_INSTALL_CMAKE_MODULES"] = False
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
         cd = CMakeDeps(self)

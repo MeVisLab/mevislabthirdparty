@@ -1,0 +1,59 @@
+diff --git a/common/CMakeLists.txt b/common/CMakeLists.txt
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -157,21 +157,10 @@
+   include/pcl/console/time.h
+ )
+ 
+-set(kissfft_incs
+-  include/pcl/common/fft/_kiss_fft_guts.h
+-  include/pcl/common/fft/kiss_fft.h
+-  include/pcl/common/fft/kiss_fftr.h
+-)
+-
+-set(kissfft_srcs
+-  src/fft/kiss_fft.c
+-  src/fft/kiss_fftr.c
+-)
+-
+ set(LIB_NAME "pcl_${SUBSYS_NAME}")
+-PCL_ADD_LIBRARY(${LIB_NAME} COMPONENT ${SUBSYS_NAME} SOURCES ${srcs} ${kissfft_srcs} ${incs} ${common_incs} ${impl_incs} ${tools_incs} ${kissfft_incs} ${common_incs_impl} ${range_image_incs} ${range_image_incs_impl})
++PCL_ADD_LIBRARY(${LIB_NAME} COMPONENT ${SUBSYS_NAME} SOURCES ${srcs} ${incs} ${common_incs} ${impl_incs} ${tools_incs} ${common_incs_impl} ${range_image_incs} ${range_image_incs_impl})
+ 
+-target_link_libraries(${LIB_NAME} Boost::boost Eigen3::Eigen)
++target_link_libraries(${LIB_NAME} Boost::boost Eigen3::Eigen kissfft::kissfft)
+ 
+ if(MSVC AND NOT (MSVC_VERSION LESS 1915))
+   # MSVC resolved a byte alignment issue in compiler version 15.9
+@@ -186,7 +175,6 @@
+ # Install include files
+ PCL_ADD_INCLUDES("${SUBSYS_NAME}" "" ${incs})
+ PCL_ADD_INCLUDES("${SUBSYS_NAME}" common ${common_incs})
+-PCL_ADD_INCLUDES("${SUBSYS_NAME}" common/fft ${kissfft_incs})
+ PCL_ADD_INCLUDES("${SUBSYS_NAME}" common/impl ${common_incs_impl})
+ PCL_ADD_INCLUDES("${SUBSYS_NAME}" impl ${impl_incs})
+ PCL_ADD_INCLUDES("${SUBSYS_NAME}" console ${tools_incs})
+diff --git a/features/include/pcl/features/impl/crh.hpp b/features/include/pcl/features/impl/crh.hpp
+--- a/features/include/pcl/features/impl/crh.hpp
++++ b/features/include/pcl/features/impl/crh.hpp
+@@ -42,7 +42,7 @@
+ #define PCL_FEATURES_IMPL_CRH_H_
+ 
+ #include <pcl/features/crh.h>
+-#include <pcl/common/fft/kiss_fftr.h>
++#include <kiss_fftr.h>
+ #include <pcl/common/transforms.h>
+ 
+ //////////////////////////////////////////////////////////////////////////////////////////////
+diff --git a/recognition/include/pcl/recognition/crh_alignment.h b/recognition/include/pcl/recognition/crh_alignment.h
+--- a/recognition/include/pcl/recognition/crh_alignment.h
++++ b/recognition/include/pcl/recognition/crh_alignment.h
+@@ -9,7 +9,7 @@
+ 
+ #include <pcl/common/common.h>
+ #include <pcl/features/crh.h>
+-#include <pcl/common/fft/kiss_fftr.h>
++#include <kiss_fftr.h>
+ #include <pcl/common/transforms.h>
+ 
+ namespace pcl

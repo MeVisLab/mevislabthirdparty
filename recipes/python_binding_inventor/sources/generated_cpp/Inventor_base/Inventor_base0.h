@@ -639,18 +639,6 @@ void delete_SbTime(SbTime* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec2d : public SbVec2d
-{
-public:
-    PythonQtShell_SbVec2d():SbVec2d(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec2d(double  x, double  y):SbVec2d(x, y),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec2d();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec2d : public QObject
 { Q_OBJECT
 public:
@@ -658,7 +646,7 @@ public Q_SLOTS:
 SbVec2d* new_SbVec2d();
 SbVec2d* new_SbVec2d(double  x, double  y);
 SbVec2d* new_SbVec2d(const SbVec2d& other) {
-PythonQtShell_SbVec2d* a = new PythonQtShell_SbVec2d();
+SbVec2d* a = new SbVec2d();
 *((SbVec2d*)a) = other;
 return a; }
 void delete_SbVec2d(SbVec2d* obj) { delete obj; }
@@ -729,18 +717,6 @@ void delete_SbVec2d(SbVec2d* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec2f : public SbVec2f
-{
-public:
-    PythonQtShell_SbVec2f():SbVec2f(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec2f(float  x, float  y):SbVec2f(x, y),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec2f();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec2f : public QObject
 { Q_OBJECT
 public:
@@ -748,7 +724,7 @@ public Q_SLOTS:
 SbVec2f* new_SbVec2f();
 SbVec2f* new_SbVec2f(float  x, float  y);
 SbVec2f* new_SbVec2f(const SbVec2f& other) {
-PythonQtShell_SbVec2f* a = new PythonQtShell_SbVec2f();
+SbVec2f* a = new SbVec2f();
 *((SbVec2f*)a) = other;
 return a; }
 void delete_SbVec2f(SbVec2f* obj) { delete obj; }
@@ -818,18 +794,6 @@ void delete_SbVec2f(SbVec2f* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec2s : public SbVec2s
-{
-public:
-    PythonQtShell_SbVec2s():SbVec2s(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec2s(short  x, short  y):SbVec2s(x, y),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec2s();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec2s : public QObject
 { Q_OBJECT
 public:
@@ -837,7 +801,7 @@ public Q_SLOTS:
 SbVec2s* new_SbVec2s();
 SbVec2s* new_SbVec2s(short  x, short  y);
 SbVec2s* new_SbVec2s(const SbVec2s& other) {
-PythonQtShell_SbVec2s* a = new PythonQtShell_SbVec2s();
+SbVec2s* a = new SbVec2s();
 *((SbVec2s*)a) = other;
 return a; }
 void delete_SbVec2s(SbVec2s* obj) { delete obj; }
@@ -902,19 +866,6 @@ void delete_SbVec2s(SbVec2s* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec3d : public SbVec3d
-{
-public:
-    PythonQtShell_SbVec3d():SbVec3d(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec3d(SbPlaned&  p0, SbPlaned&  p1, SbPlaned&  p2):SbVec3d(p0, p1, p2),_wrapper(nullptr) {};
-    PythonQtShell_SbVec3d(double  x, double  y, double  z):SbVec3d(x, y, z),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec3d();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec3d : public QObject
 { Q_OBJECT
 public:
@@ -923,7 +874,7 @@ SbVec3d* new_SbVec3d();
 SbVec3d* new_SbVec3d(SbPlaned&  p0, SbPlaned&  p1, SbPlaned&  p2);
 SbVec3d* new_SbVec3d(double  x, double  y, double  z);
 SbVec3d* new_SbVec3d(const SbVec3d& other) {
-PythonQtShell_SbVec3d* a = new PythonQtShell_SbVec3d();
+SbVec3d* a = new SbVec3d();
 *((SbVec3d*)a) = other;
 return a; }
 void delete_SbVec3d(SbVec3d* obj) { delete obj; }
@@ -997,19 +948,6 @@ void delete_SbVec3d(SbVec3d* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec3f : public SbVec3f
-{
-public:
-    PythonQtShell_SbVec3f():SbVec3f(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec3f(SbPlane&  p0, SbPlane&  p1, SbPlane&  p2):SbVec3f(p0, p1, p2),_wrapper(nullptr) {};
-    PythonQtShell_SbVec3f(float  x, float  y, float  z):SbVec3f(x, y, z),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec3f();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec3f : public QObject
 { Q_OBJECT
 public:
@@ -1018,7 +956,7 @@ SbVec3f* new_SbVec3f();
 SbVec3f* new_SbVec3f(SbPlane&  p0, SbPlane&  p1, SbPlane&  p2);
 SbVec3f* new_SbVec3f(float  x, float  y, float  z);
 SbVec3f* new_SbVec3f(const SbVec3f& other) {
-PythonQtShell_SbVec3f* a = new PythonQtShell_SbVec3f();
+SbVec3f* a = new SbVec3f();
 *((SbVec3f*)a) = other;
 return a; }
 void delete_SbVec3f(SbVec3f* obj) { delete obj; }
@@ -1092,18 +1030,6 @@ void delete_SbVec3f(SbVec3f* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec3s : public SbVec3s
-{
-public:
-    PythonQtShell_SbVec3s():SbVec3s(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec3s(short  x, short  y, short  z):SbVec3s(x, y, z),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec3s();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec3s : public QObject
 { Q_OBJECT
 public:
@@ -1111,7 +1037,7 @@ public Q_SLOTS:
 SbVec3s* new_SbVec3s();
 SbVec3s* new_SbVec3s(short  x, short  y, short  z);
 SbVec3s* new_SbVec3s(const SbVec3s& other) {
-PythonQtShell_SbVec3s* a = new PythonQtShell_SbVec3s();
+SbVec3s* a = new SbVec3s();
 *((SbVec3s*)a) = other;
 return a; }
 void delete_SbVec3s(SbVec3s* obj) { delete obj; }
@@ -1177,18 +1103,6 @@ void delete_SbVec3s(SbVec3s* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec4d : public SbVec4d
-{
-public:
-    PythonQtShell_SbVec4d():SbVec4d(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec4d(double  x, double  y, double  z, double  w):SbVec4d(x, y, z, w),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec4d();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec4d : public QObject
 { Q_OBJECT
 public:
@@ -1196,7 +1110,7 @@ public Q_SLOTS:
 SbVec4d* new_SbVec4d();
 SbVec4d* new_SbVec4d(double  x, double  y, double  z, double  w);
 SbVec4d* new_SbVec4d(const SbVec4d& other) {
-PythonQtShell_SbVec4d* a = new PythonQtShell_SbVec4d();
+SbVec4d* a = new SbVec4d();
 *((SbVec4d*)a) = other;
 return a; }
 void delete_SbVec4d(SbVec4d* obj) { delete obj; }
@@ -1269,18 +1183,6 @@ void delete_SbVec4d(SbVec4d* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbVec4f : public SbVec4f
-{
-public:
-    PythonQtShell_SbVec4f():SbVec4f(),_wrapper(nullptr) {};
-    PythonQtShell_SbVec4f(float  x, float  y, float  z, float  w):SbVec4f(x, y, z, w),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbVec4f();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbVec4f : public QObject
 { Q_OBJECT
 public:
@@ -1288,7 +1190,7 @@ public Q_SLOTS:
 SbVec4f* new_SbVec4f();
 SbVec4f* new_SbVec4f(float  x, float  y, float  z, float  w);
 SbVec4f* new_SbVec4f(const SbVec4f& other) {
-PythonQtShell_SbVec4f* a = new PythonQtShell_SbVec4f();
+SbVec4f* a = new SbVec4f();
 *((SbVec4f*)a) = other;
 return a; }
 void delete_SbVec4f(SbVec4f* obj) { delete obj; }
@@ -1361,17 +1263,6 @@ void delete_SbVec4f(SbVec4f* obj) { delete obj; }
 
 
 
-class PythonQtShell_SbViewVolume : public SbViewVolume
-{
-public:
-    PythonQtShell_SbViewVolume():SbViewVolume(),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SbViewVolume();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SbViewVolume : public QObject
 { Q_OBJECT
 public:
@@ -1381,7 +1272,7 @@ enum ProjectionType{
 public Q_SLOTS:
 SbViewVolume* new_SbViewVolume();
 SbViewVolume* new_SbViewVolume(const SbViewVolume& other) {
-PythonQtShell_SbViewVolume* a = new PythonQtShell_SbViewVolume();
+SbViewVolume* a = new SbViewVolume();
 *((SbViewVolume*)a) = other;
 return a; }
 void delete_SbViewVolume(SbViewVolume* obj) { delete obj; }
@@ -1581,24 +1472,13 @@ public Q_SLOTS:
 
 
 
-class PythonQtShell_SoDB : public SoDB
-{
-public:
-    PythonQtShell_SoDB():SoDB(),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SoDB();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SoDB : public QObject
 { Q_OBJECT
 public:
 public Q_SLOTS:
 SoDB* new_SoDB();
 SoDB* new_SoDB(const SoDB& other) {
-PythonQtShell_SoDB* a = new PythonQtShell_SoDB();
+SoDB* a = new SoDB();
 *((SoDB*)a) = other;
 return a; }
 void delete_SoDB(SoDB* obj) { delete obj; }
@@ -1954,24 +1834,13 @@ void delete_SoState(SoState* obj) { delete obj; }
 
 
 
-class PythonQtShell_SoType : public SoType
-{
-public:
-    PythonQtShell_SoType():SoType(),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SoType();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SoType : public QObject
 { Q_OBJECT
 public:
 public Q_SLOTS:
 SoType* new_SoType();
 SoType* new_SoType(const SoType& other) {
-PythonQtShell_SoType* a = new PythonQtShell_SoType();
+SoType* a = new SoType();
 *((SoType*)a) = other;
 return a; }
 void delete_SoType(SoType* obj) { delete obj; }

@@ -9,7 +9,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "openexr"
-    version = "3.5.2"
+    version = "3.5.5"
     homepage = "https://www.openexr.com"
     description = "OpenEXR is a high dynamic-range (HDR) image file format developed by Industrial Light & Magic for use in computer imaging applications"
     license = "BSD-3-Clause"
@@ -28,7 +28,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="85a291b9b8563fabef1aa3f6e912d744ce1d4b9fd5a8f978eda194cd51b15ae9",
+            sha256="c31d62f76cec06f738d4521f4062b51977e3cf6fb2644a1d505de3d291d78e2d",
             url=f"https://github.com/AcademySoftwareFoundation/openexr/archive/v{self.version}.tar.gz",
             strip_root=True,
         )
@@ -51,6 +51,8 @@ class ConanRecipe(ConanFile):
         tc.variables["OPENEXR_TEST_PYTHON"] = False
         tc.variables["CMAKE_INSTALL_RPATH"] = "$ORIGIN;$ORIGIN/../lib"
         tc.variables["OPENEXR_LIB_SUFFIX"] = ""
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
         tc = CMakeDeps(self)
         tc.generate()

@@ -49,6 +49,9 @@ class ConanRecipe(ConanFile):
         tc.variables["BUILD_TESTS"] = False
         tc.variables["BUILD_MATLAB_BINDINGS"] = False
         tc.variables["BUILD_PYTHON_BINDINGS"] = False
+        if self.settings.os == "Linux":
+            lz4_archives = [f"lib{lib}.a" for lib in self.dependencies["lz4"].cpp_info.aggregated_components().libs]
+            tc.extra_sharedlinkflags.append(f"-Wl,--exclude-libs,{':'.join(lz4_archives)}")
         tc.generate()
 
         cd = CMakeDeps(self)
@@ -82,7 +85,14 @@ class ConanRecipe(ConanFile):
                 lib.unlink()
 
         # Remove static libraries
-        static_libs = ["*flann_cpp_s.*", "*flann_cpp_sd.*", "*flann_s.*", "*flann_sd.*"]
+        static_libs = [
+            "*flann_cpp_s.*",
+            "*flann_cpp_sd.*",
+            "*flann_cpp_s_d.*",
+            "*flann_s.*",
+            "*flann_sd.*",
+            "*flann_s_d.*",
+        ]
         for pattern in static_libs:
             for lib in (Path(self.package_folder) / "lib").glob(pattern):
                 lib.unlink()

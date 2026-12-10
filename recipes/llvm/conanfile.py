@@ -1,7 +1,7 @@
 from conan import ConanFile
 from conan.errors import ConanInvalidConfiguration
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
-from conan.tools.files import copy, rmdir, get, collect_libs
+from conan.tools.files import copy, rm, rmdir, get, collect_libs
 import os
 
 required_conan_version = ">=2.32.0"
@@ -9,7 +9,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "llvm"
-    version = "23.1.2"
+    version = "23.1.6"
     license = "Apache-2.0"
     homepage = "https://llvm.org"
     description = "Low Level Virtual Machine"
@@ -34,7 +34,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="c98bbef08a2b4c2613cd50e9aa9ae7b69b1fe6c16b2c40373bc0ab6116fdf78a",
+            sha256="d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da",
             url=f"https://github.com/llvm/llvm-project/releases/download/llvmorg-{self.version}/llvm-project-{self.version}.src.tar.xz",
             strip_root=True,
         )
@@ -71,6 +71,10 @@ class ConanRecipe(ConanFile):
         tc.variables["LLVM_ENABLE_ZSTD"] = False
         tc.variables["LLVM_ENABLE_ZLIB"] = False
         tc.variables["LLVM_ENABLE_LIBXML2"] = False
+        if self.settings.os == "Linux":
+            tc.variables["LLVM_BUILD_LLVM_DYLIB"] = True
+            tc.variables["LLVM_LINK_LLVM_DYLIB"] = True
+            tc.variables["CLANG_LINK_CLANG_DYLIB"] = True
         tc.generate()
 
     def build(self):
@@ -90,6 +94,10 @@ class ConanRecipe(ConanFile):
         cmake.install()
         rmdir(self, os.path.join(self.package_folder, "share"))
         rmdir(self, os.path.join(self.package_folder, "lib", "cmake"))
+        if self.settings.os == "Linux":
+            # The static component libraries are also contained in libLLVM.so and libclang-cpp.so.
+            # collect_libs() would otherwise link both, duplicating symbols and global state.
+            rm(self, "*.a", os.path.join(self.package_folder, "lib"))
 
     def package_info(self):
         self.cpp_info.set_property("cpe", f"cpe:2.3:a:llvm:llvm:{self.version}:*:*:*:*:*:*:*")

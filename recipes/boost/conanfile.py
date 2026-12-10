@@ -260,6 +260,8 @@ class ConanRecipe(ConanFile):
 
         flags.append("threading=multi")
         flags.append("link=shared")
+        if self.settings.os == "Linux":
+            flags.append('linkflags="-Wl,--exclude-libs,ALL"')
         flags.append("variant=%s" % ("debug" if self.settings.build_type == "Debug" else "release"))
         flags.extend(["--with-" + c for c in self.boost_components])
         flags.append(self._get_toolset_flag())

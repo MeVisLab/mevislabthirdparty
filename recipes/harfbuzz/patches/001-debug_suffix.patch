@@ -1,5 +1,5 @@
 diff --git a/src/meson.build b/src/meson.build
-index f351bdd..fc6ed9e 100644
+index 691f9b9..3cac9d1 100644
 --- a/src/meson.build
 +++ b/src/meson.build
 @@ -666,7 +666,14 @@ endif
@@ -27,30 +27,30 @@ index f351bdd..fc6ed9e 100644
      include_directories: incconfig,
      dependencies: common_harfbuzz_deps,
      link_with: [libharfbuzz],
-@@ -928,7 +935,7 @@ if conf.get('HAVE_CAIRO', 0) == 1
+@@ -931,7 +938,7 @@ if conf.get('HAVE_CAIRO', 0) == 1
  
    cairo_dep = dependency('cairo')
  
 -  libharfbuzz_cairo = library('harfbuzz-cairo', hb_cairo_sources,
 +  libharfbuzz_cairo = library('harfbuzz-cairo' + suffix, hb_cairo_sources,
      include_directories: incconfig,
-     dependencies: [m_dep, cairo_dep],
+     dependencies: common_harfbuzz_deps + [cairo_dep],
      link_with: [libharfbuzz],
-@@ -1053,7 +1060,7 @@ if have_icu and not have_icu_builtin
+@@ -1111,7 +1118,7 @@ if have_icu and not have_icu_builtin
      output: 'harfbuzz-icu.def')
    defs_list += [harfbuzz_icu_def]
  
 -  libharfbuzz_icu = library('harfbuzz-icu', [hb_icu_sources, hb_icu_headers],
 +  libharfbuzz_icu = library('harfbuzz-icu' + suffix, [hb_icu_sources, hb_icu_headers],
      include_directories: incconfig,
-     dependencies: icu_dep,
+     dependencies: [thread_dep, icu_dep],
      link_with: [libharfbuzz],
-@@ -1247,7 +1254,7 @@ if have_gobject
+@@ -1304,7 +1311,7 @@ if have_gobject
      output: 'harfbuzz-gobject.def')
    defs_list += [harfbuzz_gobject_def]
  
 -  libharfbuzz_gobject = library('harfbuzz-gobject', [hb_gobject_sources, gobject_enums_c, gobject_enums_h],
 +  libharfbuzz_gobject = library('harfbuzz-gobject' + suffix, [hb_gobject_sources, gobject_enums_c, gobject_enums_h],
      include_directories: incconfig,
-     dependencies: [glib_dep, gobject_dep],
+     dependencies: [thread_dep, glib_dep, gobject_dep],
      link_with: [libharfbuzz],

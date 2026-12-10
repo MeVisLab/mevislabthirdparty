@@ -1701,13 +1701,9 @@ void PythonQtWrapper_SoInteractionKit::static_SoInteractionKit_setSwitchValue(So
 
 
 
-PythonQtShell_SoNodeKit::~PythonQtShell_SoNodeKit() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SoNodeKit* PythonQtWrapper_SoNodeKit::new_SoNodeKit()
 { 
-return new PythonQtShell_SoNodeKit(); }
+return new SoNodeKit(); }
 
 void PythonQtWrapper_SoNodeKit::static_SoNodeKit_init()
 {

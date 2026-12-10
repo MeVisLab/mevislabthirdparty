@@ -1,0 +1,87 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -283,7 +283,7 @@
+ 
+ #-----------------------------------------------------------------------------
+ # Export targets
+-EXPORT(TARGETS OpenIGTLink
++EXPORT(TARGETS OpenIGTLink igtlutil
+   FILE "${OpenIGTLink_LIBRARY_TARGETS_FILE}"
+   )
+ 
+diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+--- a/Source/CMakeLists.txt
++++ b/Source/CMakeLists.txt
+@@ -39,13 +39,6 @@
+   )
+ 
+ SET(OpenIGTLink_SOURCES
+-  igtlutil/igtl_header.c
+-  igtlutil/igtl_image.c
+-  igtlutil/igtl_transform.c
+-  igtlutil/igtl_status.c
+-  igtlutil/igtl_util.c
+-  igtlutil/igtl_position.c
+-  igtlutil/igtl_capability.c
+   igtlClientSocket.cxx
+   igtlCapabilityMessage.cxx
+   igtlConditionVariable.cxx
+@@ -119,20 +112,6 @@
+ # Add support for OpenIGTLink version 2
+ IF(${OpenIGTLink_PROTOCOL_VERSION} GREATER "1")
+   LIST(APPEND OpenIGTLink_SOURCES
+-    igtlutil/igtl_colortable.c
+-    igtlutil/igtl_imgmeta.c
+-    igtlutil/igtl_lbmeta.c
+-    igtlutil/igtl_point.c
+-    igtlutil/igtl_tdata.c
+-    igtlutil/igtl_qtdata.c
+-    igtlutil/igtl_trajectory.c
+-    igtlutil/igtl_unit.c
+-    igtlutil/igtl_sensor.c
+-    igtlutil/igtl_string.c
+-    igtlutil/igtl_ndarray.c
+-    igtlutil/igtl_bind.c
+-    igtlutil/igtl_qtrans.c
+-    igtlutil/igtl_polydata.c
+     igtlColorTableMessage.cxx
+     igtlImageMetaMessage.cxx
+     igtlLabelMetaMessage.cxx
+@@ -183,8 +162,6 @@
+   LIST(APPEND OpenIGTLink_SOURCES
+     igtlCommandMessage.cxx
+     igtlQueryMessage.cxx
+-    igtlutil/igtl_command.c
+-    igtlutil/igtl_query.c
+     igtlMessageRTPWrapper.cxx
+     igtlGeneralSocket.cxx
+     igtlUDPClientSocket.cxx
+@@ -266,7 +243,7 @@
+   ENDIF()
+ ENDIF()
+ 
+-TARGET_LINK_LIBRARIES(OpenIGTLink PUBLIC ${LINK_LIBS})
++TARGET_LINK_LIBRARIES(OpenIGTLink PUBLIC igtlutil ${LINK_LIBS})
+ 
+ IF(MSVC)
+   target_compile_options(OpenIGTLink PRIVATE /MP)
+diff --git a/Source/igtlutil/CMakeLists.txt b/Source/igtlutil/CMakeLists.txt
+--- a/Source/igtlutil/CMakeLists.txt
++++ b/Source/igtlutil/CMakeLists.txt
+@@ -34,6 +34,7 @@
+   igtl_transform.c
+   igtl_util.c
+   igtl_capability.c
++  igtl_status.c
+   )
+ 
+ IF(${OpenIGTLink_PROTOCOL_VERSION} GREATER "1")
+@@ -81,6 +82,7 @@
+   SET(igtlutil_SOURCES
+     ${igtlutil_SOURCES}
+     igtl_command.c
++    igtl_query.c
+     )
+ ENDIF()
+ 

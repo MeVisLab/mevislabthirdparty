@@ -17,7 +17,7 @@ required_conan_version = ">=2.32.0"
 class ConanRecipe(ConanFile):
     name = "numpy"
     mli_name = "Python3__NumPy"
-    version = "2.5.3"
+    version = "2.5.5"
     homepage = "https://numpy.org"
     description = "NumPy is the fundamental package for scientific computing with Python"
     license = "BSD-3-Clause"
@@ -37,7 +37,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="df2d5874ff183595a4ba404edd04f6bd9b5505c1d7708573f6a6c17489a67563",
+            sha256="5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf",
             url=f"https://github.com/numpy/numpy/releases/download/v{self.version}/numpy-{self.version}.tar.gz",
             strip_root=True,
         )
@@ -65,6 +65,11 @@ class ConanRecipe(ConanFile):
                         "setup-args=-Db_vscrt=from_buildtype",
                     ]
                 )
+        elif self.settings.os == "Linux":
+            env = Environment()
+            env.append("LDFLAGS", "-Wl,--exclude-libs,ALL")
+            with env.vars(self).apply():
+                self.default_build()
         else:
             self.default_build()
 

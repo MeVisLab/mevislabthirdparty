@@ -1,6 +1,6 @@
 <typesystem package="Inventor.all">
 
-  <load-typesystem name=":/trolltech/generator/typesystem_general.txt" generate="no" />
+  <load-typesystem name=":/trolltech/generator/typesystem_general.xml" generate="no" />
 
   <load-typesystem name="typesystem_Inventor_actions.xml" generate="yes" />
   <load-typesystem name="typesystem_Inventor_base.xml" generate="yes" />

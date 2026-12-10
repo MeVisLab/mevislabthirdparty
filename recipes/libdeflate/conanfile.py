@@ -33,6 +33,7 @@ class ConanRecipe(ConanFile):
     def generate(self):
         tc = CMakeToolchain(self)
         tc.variables["BUILD_SHARED_LIBS"] = True
+        tc.variables["LIBDEFLATE_BUILD_STATIC_LIB"] = False
         tc.variables["CMAKE_DEBUG_POSTFIX"] = "_d"
         tc.generate()
 

@@ -10,7 +10,7 @@ required_conan_version = ">=2.32.0"
 class ConanRecipe(ConanFile):
     short_paths = True
     name = "itk"
-    version = "5.4.7"
+    version = "5.4.8"
     homepage = "https://www.itk.org"
     description = (
         "An open-source, cross-platform library that provides developers "
@@ -40,7 +40,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="c953ad7957c481dbb17cfebf03fc61e5252b2be7ccf6757d1234b48ac99914f8",
+            sha256="ff66d6648d896ced24107b93470e03e3f89e94026ecd785c08dd50061a2e1832",
             url=f"https://github.com/InsightSoftwareConsortium/ITK/archive/v{self.version}.tar.gz",
             strip_root=True,
         )
@@ -100,6 +100,17 @@ class ConanRecipe(ConanFile):
         tc.variables["ITK_USE_SYSTEM_SWIG"] = True
 
         tc.cache_variables["CMAKE_POLICY_DEFAULT_CMP0091"] = "NEW"
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
+            # Rename the bundled CharLS API to avoid symbol clashes with other CharLS copies
+            for function in [
+                "JpegLsEncode",
+                "JpegLsDecode",
+                "JpegLsDecodeRect",
+                "JpegLsReadHeader",
+                "JpegLsVerifyEncode",
+            ]:
+                tc.preprocessor_definitions[function] = f"itk_{function}"
         tc.generate()
 
         cd = CMakeDeps(self)

@@ -21,6 +21,10 @@ class ConanRecipe(ConanFile):
     settings = "os", "arch", "compiler", "build_type"
     exports_sources = ["patches/*"]
 
+    mlab_hooks = {
+        "static_reexport.exclude": ["lib/libqhullcpp*.a"],
+    }
+
     def layout(self):
         cmake_layout(self, src_folder="src")
 

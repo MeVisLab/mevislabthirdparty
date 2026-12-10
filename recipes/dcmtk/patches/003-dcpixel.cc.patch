@@ -1,8 +1,8 @@
 diff --git a/dcmdata/libsrc/dcpixel.cc b/dcmdata/libsrc/dcpixel.cc
-index 50451d6..95c6a44 100644
+index 3e346aa..80c589b 100644
 --- a/dcmdata/libsrc/dcpixel.cc
 +++ b/dcmdata/libsrc/dcpixel.cc
-@@ -1213,7 +1213,15 @@ OFCondition DcmPixelData::getUncompressedFrame(
+@@ -1223,7 +1223,15 @@ OFCondition DcmPixelData::getUncompressedFrame(
        // we already have an uncompressed version of the pixel data
        // either in memory or in file. We can directly access this using
        // DcmElement::getPartialValue.

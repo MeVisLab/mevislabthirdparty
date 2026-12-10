@@ -8,7 +8,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "embree"
-    version = "4.4.1"
+    version = "4.5.0"
     homepage = "https://github.com/embree/embree"
     description = "Embree is a high-performance ray tracing library"
     license = "Apache-2.0"
@@ -22,7 +22,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="dcf338cc61b636c871ccf370e673bfd380c5ecb71ce49ad50f28e1d4ec9995dc",
+            sha256="6692fdf2b55831ac58732459443336d709974051d7ec642b3e1fcf06271b5eea",
             url=f"https://github.com/RenderKit/embree/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

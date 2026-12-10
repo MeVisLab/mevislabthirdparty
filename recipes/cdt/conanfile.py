@@ -8,7 +8,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "cdt"
-    version = "2.0.0"
+    version = "2.0.2"
     homepage = "https://github.com/artem-ogre/CDT"
     description = "CDT: Constrained Delaunay Triangulation"
     license = "MPL-2.0"
@@ -21,7 +21,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="81ed0c7a8cbdc059b26948a160c3ce68c7a147976334093fe3175c8fa161a447",
+            sha256="43e22918907f354a300674222d63595afe121ec16ced8f6d2bac90a3db88892b",
             url=f"https://github.com/artem-ogre/CDT/archive/refs/tags/{self.version}.tar.gz",
             strip_root=True,
         )

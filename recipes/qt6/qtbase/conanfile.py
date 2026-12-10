@@ -1,7 +1,6 @@
 import sys
 import os
 from conan import ConanFile
-from conan.tools.system import package_manager
 from conan.tools.files import rm, rmdir
 
 required_conan_version = ">=2.32.0"
@@ -81,10 +80,6 @@ class ConanRecipe(ConanFile):
         ],
     }
 
-    def system_requirements(self):
-        apt = package_manager.Apt(self)
-        apt.install(["libcups2-dev"], update=True)
-
     def requirements(self):
         super().requirements()
         # self.requires(f"assimp/[>=5.0.0]")
@@ -104,7 +99,6 @@ class ConanRecipe(ConanFile):
         if self.settings.os != "Macos":
             self.requires("openssl/[>=3.0.9]")
         self.requires("pcre2/[>=10.34]")
-        self.requires("re2/[>=20231101]")
         self.requires("sqlite3/[>=3.33.0]")
         self.requires("tiff/[>=4.1.0]")
         self.requires("zlib/[>=1.2.11]")

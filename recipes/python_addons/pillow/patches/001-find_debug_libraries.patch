@@ -1,5 +1,5 @@
 diff --git a/setup.py b/setup.py
-index f015a03..ec20b36 100644
+index f015a03..aa0151c 100644
 --- a/setup.py
 +++ b/setup.py
 @@ -248,9 +248,14 @@ def _find_library_file(self: pil_build_ext, library: str) -> str | None:
@@ -20,7 +20,7 @@ index f015a03..ec20b36 100644
  
  
  def _find_include_dir(self: pil_build_ext, dirname: str, include: str) -> bool | str:
-@@ -720,20 +725,23 @@ class pil_build_ext(build_ext):
+@@ -720,20 +725,25 @@ class pil_build_ext(build_ext):
          if feature.want("zlib"):
              _dbg("Looking for zlib")
              if _find_include_file(self, "zlib.h"):
@@ -34,6 +34,8 @@ index f015a03..ec20b36 100644
 +                if lib_zlib is None and sys.platform == "win32":
 +                    # alternative name
 +                    lib_zlib = _find_library_file(self, "zlib")
++                    if lib_zlib is None:
++                        lib_zlib = _find_library_file(self, "libz")
 +                    if lib_zlib is None:
 +                        # dll import library
 +                        lib_zlib = _find_library_file(self, "zdll")
@@ -54,7 +56,7 @@ index f015a03..ec20b36 100644
  
          feature.set("openjpeg_version", None)
          if feature.want("jpeg2000"):
-@@ -763,52 +771,62 @@ class pil_build_ext(build_ext):
+@@ -763,52 +773,62 @@ class pil_build_ext(build_ext):
                                  (str(best_version), best_path),
                              )
  
@@ -137,7 +139,7 @@ index f015a03..ec20b36 100644
                      if subdir:
                          _add_directory(self.compiler.include_dirs, subdir, 0)
  
-@@ -816,10 +834,11 @@ class pil_build_ext(build_ext):
+@@ -816,10 +836,11 @@ class pil_build_ext(build_ext):
              if not feature.want_vendor("raqm"):  # want system Raqm
                  _dbg("Looking for Raqm")
                  if _find_include_file(self, "raqm.h"):
@@ -153,7 +155,7 @@ index f015a03..ec20b36 100644
              else:  # want to build Raqm from src/thirdparty
                  _dbg("Looking for HarfBuzz")
                  feature.set("harfbuzz", None)
-@@ -827,8 +846,9 @@ class pil_build_ext(build_ext):
+@@ -827,8 +848,9 @@ class pil_build_ext(build_ext):
                  if hb_dir:
                      if isinstance(hb_dir, str):
                          _add_directory(self.compiler.include_dirs, hb_dir, 0)
@@ -165,7 +167,7 @@ index f015a03..ec20b36 100644
                  if feature.get("harfbuzz"):
                      if not feature.want_vendor("fribidi"):  # want system FriBiDi
                          _dbg("Looking for FriBiDi")
-@@ -839,8 +859,9 @@ class pil_build_ext(build_ext):
+@@ -839,8 +861,9 @@ class pil_build_ext(build_ext):
                                  _add_directory(
                                      self.compiler.include_dirs, fribidi_dir, 0
                                  )
@@ -177,7 +179,7 @@ index f015a03..ec20b36 100644
                                  feature.set("raqm", True)
                      else:  # want to build FriBiDi shim from src/thirdparty
                          feature.set("raqm", True)
-@@ -848,11 +869,11 @@ class pil_build_ext(build_ext):
+@@ -848,11 +871,11 @@ class pil_build_ext(build_ext):
          if feature.want("lcms"):
              _dbg("Looking for lcms")
              if _find_include_file(self, "lcms2.h"):
@@ -194,7 +196,7 @@ index f015a03..ec20b36 100644
  
          if feature.want("webp"):
              _dbg("Looking for webp")
-@@ -866,14 +887,15 @@ class pil_build_ext(build_ext):
+@@ -866,14 +889,15 @@ class pil_build_ext(build_ext):
                          _find_library_file(self, prefix + library)
                          for library in ("webp", "webpmux", "webpdemux")
                      ):
@@ -213,7 +215,7 @@ index f015a03..ec20b36 100644
  
          if feature.want("avif"):
              _dbg("Looking for avif")
-@@ -882,8 +904,9 @@ class pil_build_ext(build_ext):
+@@ -882,8 +906,9 @@ class pil_build_ext(build_ext):
                      major_version = int(
                          fp.read().split(b"#define AVIF_VERSION_MAJOR ")[1].split()[0]
                      )
@@ -225,7 +227,7 @@ index f015a03..ec20b36 100644
  
          for f in feature:
              if not feature.get(f) and feature.require(f):
-@@ -942,7 +965,7 @@ class pil_build_ext(build_ext):
+@@ -942,7 +967,7 @@ class pil_build_ext(build_ext):
  
          if feature.get("freetype"):
              srcs = []

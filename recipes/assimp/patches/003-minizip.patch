@@ -1,0 +1,54 @@
+diff --git a/code/AssetLib/IFC/IFCLoader.cpp b/code/AssetLib/IFC/IFCLoader.cpp
+index 8c1e658..f9fd24b 100644
+--- a/code/AssetLib/IFC/IFCLoader.cpp
++++ b/code/AssetLib/IFC/IFCLoader.cpp
+@@ -50,11 +50,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include <tuple>
+ 
+ #ifndef ASSIMP_BUILD_NO_COMPRESSED_IFC
+-#ifdef ASSIMP_USE_HUNTER
+ #include <minizip/unzip.h>
+-#else
+-#include <unzip.h>
+-#endif
+ #endif
+ 
+ #include "../STEPParser/STEPFileReader.h"
+diff --git a/code/CMakeLists.txt b/code/CMakeLists.txt
+index b7b08de..4d30e2e 100644
+--- a/code/CMakeLists.txt
++++ b/code/CMakeLists.txt
+@@ -1172,14 +1172,9 @@ IF(ASSIMP_HUNTER_ENABLED)
+   hunter_add_package(minizip)
+   find_package(minizip CONFIG REQUIRED)
+ ELSE()
+-  SET( unzip_SRCS
+-    ../contrib/unzip/crypt.h
+-    ../contrib/unzip/ioapi.c
+-    ../contrib/unzip/ioapi.h
+-    ../contrib/unzip/unzip.c
+-    ../contrib/unzip/unzip.h
+-  )
+-  SOURCE_GROUP(Contrib\\unzip FILES ${unzip_SRCS})
++  find_package(Minizip REQUIRED CONFIG)
++  SET(UNZIP_FOUND TRUE)
++  SET(UNZIP_LINK_LIBRARIES Minizip::Minizip)
+ ENDIF()
+ 
+ # zip (https://github.com/kuba--/zip)
+diff --git a/code/Common/ZipArchiveIOSystem.cpp b/code/Common/ZipArchiveIOSystem.cpp
+index 11cd362..c06d0e4 100644
+--- a/code/Common/ZipArchiveIOSystem.cpp
++++ b/code/Common/ZipArchiveIOSystem.cpp
+@@ -51,11 +51,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #include <map>
+ #include <memory>
+ 
+-#ifdef ASSIMP_USE_HUNTER
+ #    include <minizip/unzip.h>
+-#else
+-#    include <unzip.h>
+-#endif
+ 
+ namespace Assimp {
+ 

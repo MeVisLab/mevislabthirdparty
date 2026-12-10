@@ -7,7 +7,6 @@ from conan.tools.cmake import CMakeToolchain, CMake, CMakeDeps, cmake_layout
 from conan.tools.env import VirtualRunEnv
 from conan.tools.files import get, rmdir, rm, replace_in_file, patch, copy, collect_libs
 from conan.tools.microsoft import is_msvc
-from conan.tools.system import package_manager
 
 required_conan_version = ">=2.32.0"
 
@@ -35,10 +34,6 @@ class ConanRecipe(ConanFile):
             "libglib-2.0.so.0",
         ]
     }
-
-    def system_requirements(self):
-        apt = package_manager.Apt(self)
-        apt.install(["libgstreamer1.0-dev", "libgstreamer-plugins-base1.0-dev"], update=True)
 
     def requirements(self):
         self.requires("zlib/[>=1.2.11]")
@@ -304,6 +299,8 @@ class ConanRecipe(ConanFile):
         tc.variables["EIGEN_WORLD_VERSION"] = eigen_version.major
         tc.variables["EIGEN_MAJOR_VERSION"] = eigen_version.minor
         tc.variables["EIGEN_MINOR_VERSION"] = eigen_version.patch
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
         cd = CMakeDeps(self)

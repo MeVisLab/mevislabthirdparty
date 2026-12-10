@@ -11,7 +11,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "grpc"
-    version = "1.84.0"
+    version = "1.84.4"
     homepage = "https://grpc.io"
     description = "A high performance, open source universal RPC framework"
     license = "Apache-2.0"
@@ -35,7 +35,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="17a4d25717f4871eb71cfdf191f7491f66a59c8ebc782ab53d52fcbfc478959f",
+            sha256="2c4f0364004aa8da40a9c2c7b23967c7e9fe67248d4fef77b7e202fa56be08d5",
             url=f"https://github.com/grpc/grpc/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )

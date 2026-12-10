@@ -1,100 +1,100 @@
 {
-  "version": "6.11.2",
+  "version": "6.11.3",
   "modules": {
     "qtshadertools": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtshadertools-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtshadertools-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase"
       ],
-      "sha256": "805046b8b7757665586890b375940047e874ae3ab00adb6d3f2b38fc6b200b1c"
+      "sha256": "d86079425ec71eecbb05f4d20623b0a403a7d21a5cfa7efb9734ea3d538d801b"
     },
     "qtwebengine": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtwebengine-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtwebengine-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtdeclarative",
         "qttools",
         "qtwebchannel"
       ],
-      "sha256": "6101c1aa00ff933d1b65ee5d167f76e8d71b9ac5b378b0111277723ebda7c163"
+      "sha256": "4f4701b4976d90571e67557f2c12cbfee8c64ecc8295430236921cae2f9f43ca"
     },
     "qtwebview": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtwebview-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtwebview-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtdeclarative",
         "qtwebengine"
       ],
-      "sha256": "7e21e109ee89dadeef2d3edd786bcb9d64a5562ea546f89dcc79b3f52f881f4c"
+      "sha256": "ea360412af4f594ee39c3b4b9b820a8f92f23ac4c6a6aef1dfc0e18df67289b7"
     },
     "qtwebsockets": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtwebsockets-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtwebsockets-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtdeclarative"
       ],
-      "sha256": "2bfe25c383c37f7690e3c59b02c9907d2744cf8527b1f3f1fc2c785b2ff3c9a3"
+      "sha256": "19b39acc37ec67a344fe0f080201c2c64d04d2a3d0c7dfa84955033f1016983b"
     },
     "qt5compat": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qt5compat-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qt5compat-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtdeclarative"
       ],
-      "sha256": "68c320fe3391096a9f2d870170edf1b67dac8af1d0e51c0c9e5343807f114287"
+      "sha256": "2e998067417de46355b6750c3709aaa6032fb27e4b16edb5f73fba79fe436516"
     },
     "qtdeclarative": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtdeclarative-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtdeclarative-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtimageformats",
         "qtshadertools",
         "qtsvg"
       ],
-      "sha256": "215b7b70517e380123eabc6b92243f3c47b6f016a91d126057dbe53551c6b430"
+      "sha256": "6d6db328a02ae3bb0b1e6944aeef8dfe44cd6b55ab59b1708bbf0400f5759cb5"
     },
     "qttools": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qttools-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qttools-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtdeclarative"
       ],
-      "sha256": "9ea75af35c512f7e09e61c8c3af3997f13b4d43bb099cf43fcec470126b4041e"
+      "sha256": "524ca79ee653fa36d4644ce66a5c0825930ee2550ff1d0987e703a66fd6c61ec"
     },
     "qtsvg": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtsvg-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtsvg-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase"
       ],
-      "sha256": "d594337feca84c26fb67fe87b85e6a5c12fda404b611d905f9d138210c311876"
+      "sha256": "9bdf6fa4b5a2d91c3eaa2edd12263fdff0ae19d0ac25d3c99946cd4189a07123"
     },
     "qtbase": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtbase-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtbase-everywhere-src-6.11.3.tar.xz",
       "dependencies": [],
-      "sha256": "5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+      "sha256": "46de0710b594945a5d446ae44354daa386141c6903c53781b2ca547bc62f8f8f"
     },
     "qtimageformats": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtimageformats-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtimageformats-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase"
       ],
-      "sha256": "cecd8900f34b6550076309bc94f62f828008b633a4239e0a08c86788f41001f8"
+      "sha256": "2759929c7abbc5376120394d1ccac1abbb816bc2791b34ece6c1412d323e6213"
     },
     "qtwebchannel": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtwebchannel-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtwebchannel-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtdeclarative",
         "qtwebsockets"
       ],
-      "sha256": "feb3149758bda887f0c292656194812dd2c227595badc8fbdeb2fb2311c5575f"
+      "sha256": "1df120c2904ca0a0dd4fd4fb5e9459fe15cbc50477c08c65d20070eafffaf01a"
     },
     "qtmultimedia": {
-      "url": "https://download.qt.io/archive/qt/6.11/6.11.2/submodules/qtmultimedia-everywhere-src-6.11.2.tar.xz",
+      "url": "https://download.qt.io/archive/qt/6.11/6.11.3/submodules/qtmultimedia-everywhere-src-6.11.3.tar.xz",
       "dependencies": [
         "qtbase",
         "qtdeclarative",
         "qtshadertools"
       ],
-      "sha256": "967b5e02ec6b793cdb360622cd6e703132836af983208d678dae4b50f109cd9f"
+      "sha256": "3d172de9bdd137686c3871762a4adff988a1ec0faec15df0c4560cfc417288e6"
     }
   }
 }

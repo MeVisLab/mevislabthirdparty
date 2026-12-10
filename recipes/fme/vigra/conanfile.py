@@ -1,6 +1,6 @@
 from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMakeDeps, CMake, cmake_layout
-from conan.tools.files import get, patch, copy, rmdir, collect_libs
+from conan.tools.files import get, patch, copy, rm, rmdir, collect_libs
 import os
 
 required_conan_version = ">=2.32.0"
@@ -23,6 +23,7 @@ class ConanRecipe(ConanFile):
         self.requires("tiff/[>=4.1.0]")
         self.requires("zlib/[>=1.2.11]")
         self.requires("libjpeg-turbo/[>=2.1.5]")
+        self.requires("lz4/[>=1.9]")
 
     def layout(self):
         cmake_layout(self, src_folder="src")
@@ -35,7 +36,17 @@ class ConanRecipe(ConanFile):
             strip_root=True,
         )
 
+        # rather use conan version of this file:
+        rm(self, "lz4.c", os.path.join(self.source_folder, "src", "impex"))
+        rm(self, "lz4.h", os.path.join(self.source_folder, "src", "impex"))
+        rm(self, "FindHDF5.cmake", os.path.join(self.source_folder, "config"))
+
         patch(self, patch_file="patches/001-cpp17.patch")
+        patch(
+            self,
+            patch_file="patches/002-lz4.patch",
+            patch_description="Use the lz4 package instead of the bundled copy",
+        )
         patch(
             self,
             patch_file="patches/003-namespace.patch",
@@ -43,9 +54,6 @@ class ConanRecipe(ConanFile):
             "https://developercommunity.visualstudio.com/"
             "t/VS-17111:-Compiler-fails-to-match-defi/10728187",
         )
-
-        # rather use conan version of this file:
-        os.remove(os.path.join(self.source_folder, "config", "FindHDF5.cmake"))
 
     def generate(self):
         tc = CMakeToolchain(self)
@@ -58,6 +66,8 @@ class ConanRecipe(ConanFile):
         tc.variables["CMAKE_DISABLE_FIND_PACKAGE_FFTW3F"] = True
         tc.variables["CMAKE_DISABLE_FIND_PACKAGE_Doxygen"] = True
         tc.variables["CMAKE_DISABLE_FIND_PACKAGE_Python"] = True
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
         cd = CMakeDeps(self)

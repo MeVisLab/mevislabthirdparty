@@ -10,7 +10,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "libaec"
-    version = "1.1.7"
+    version = "1.1.8"
     homepage = "https://gitlab.dkrz.de/dkrz-sw/libaec"
     description = "Adaptive Entropy Coding library"
     license = "BSD-2-Clause"
@@ -27,7 +27,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="ebe1078cf6f19e81878c67329b2ded0d6eeda0b33df9279bb2d4ccd6893878b6",
+            sha256="f65bba75749e73aef8f553170785b6ce662071d783aa801a16eb717a2878c244",
             url=f"https://gitlab.dkrz.de/api/v4/projects/117/repository/archive.tar.gz?sha=v{self.version}",
             filename=f"libaec-{self.version}.tar.gz",
             strip_root=True,

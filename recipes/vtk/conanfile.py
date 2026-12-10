@@ -12,7 +12,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "vtk"
-    version = "9.7.1"
+    version = "9.7.2"
     homepage = "https://www.vtk.org"
     description = (
         "The Visualization Toolkit (VTK) is open source software for manipulating and displaying scientific data"
@@ -59,7 +59,7 @@ class ConanRecipe(ConanFile):
         major_minor = ".".join(str(self.version).split(".")[0:2])
         get(
             self,
-            sha256="cae04fd355004cb916a409db79d53a208f1221e975aeacc7540ee67b148ee91a",
+            sha256="fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796",
             url=f"https://www.vtk.org/files/release/{major_minor}/VTK-{self.version}.tar.gz",
             strip_root=True,
         )
@@ -164,6 +164,9 @@ class ConanRecipe(ConanFile):
         # make sure libGL is preferred to libOpenGL
         tc.variables["OpenGL_GL_PREFERENCE"] = "LEGACY"
 
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
+            tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = "-Wl,--exclude-libs,ALL"
         tc.generate()
 
     def build(self):

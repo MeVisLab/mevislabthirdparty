@@ -1,0 +1,35 @@
+diff --git a/src/impex/CMakeLists.txt b/src/impex/CMakeLists.txt
+index 93b226a..af4b570 100644
+--- a/src/impex/CMakeLists.txt
++++ b/src/impex/CMakeLists.txt
+@@ -54,7 +54,6 @@ ADD_LIBRARY(vigraimpex ${LIBTYPE}
+     iccjpeg.c
+     imageinfo.cxx
+     jpeg.cxx
+-    lz4.c
+     png.cxx
+     pnm.cxx
+     rgbe.c
+@@ -96,6 +95,9 @@ IF(HDF5_FOUND)
+   TARGET_LINK_LIBRARIES(vigraimpex ${HDF5_LIBRARIES})
+ ENDIF(HDF5_FOUND)
+ 
++find_package(LZ4 REQUIRED CONFIG)
++TARGET_LINK_LIBRARIES(vigraimpex lz4::lz4)
++
+ IF(ZLIB_FOUND)
+   TARGET_LINK_LIBRARIES(vigraimpex ${ZLIB_LIBRARIES})
+ ENDIF(ZLIB_FOUND)
+diff --git a/src/impex/compression.cxx b/src/impex/compression.cxx
+index 4e6aeda..3d88f69 100644
+--- a/src/impex/compression.cxx
++++ b/src/impex/compression.cxx
+@@ -35,7 +35,7 @@
+ 
+ #include <algorithm>
+ #include "vigra/compression.hxx"
+-#include "lz4.h"
++#include <lz4.h>
+ 
+ #ifdef HasZLIB
+ #include <zlib.h>

@@ -1,6 +1,6 @@
 from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeToolchain, cmake_layout
-from conan.tools.files import copy, get, rmdir
+from conan.tools.files import copy, get, rm, rmdir
 import os
 
 required_conan_version = ">=2.32.0"
@@ -74,6 +74,7 @@ class ConanRecipe(ConanFile):
         )
         rmdir(self, os.path.join(self.package_folder, "lib", "pkgconfig"))
         rmdir(self, os.path.join(self.package_folder, "share"))
+        rm(self, "*webpdecoder*", self.package_folder, recursive=True)
 
     def package_info(self):
         self.cpp_info.set_property("cpe", f"cpe:2.3:a:webmproject:libwebp:{self.version}:*:*:*:*:*:*:*")
@@ -85,13 +86,6 @@ class ConanRecipe(ConanFile):
 
         self.cpp_info.set_property("cmake_file_name", "WebP")
         self.cpp_info.set_property("pkg_config_name", "libwebp-all-do-not-use")
-
-        # webpdecoder
-        self.cpp_info.components["webpdecoder"].set_property("cmake_target_name", "WebP::webpdecoder")
-        self.cpp_info.components["webpdecoder"].set_property("pkg_config_name", "libwebpdecoder")
-        self.cpp_info.components["webpdecoder"].libs = [libname("webpdecoder")]
-        if self.settings.os == "Linux":
-            self.cpp_info.components["webpdecoder"].system_libs = ["m", "pthread"]
 
         # webp
         self.cpp_info.components["webp"].set_property("cmake_target_name", "WebP::webp")

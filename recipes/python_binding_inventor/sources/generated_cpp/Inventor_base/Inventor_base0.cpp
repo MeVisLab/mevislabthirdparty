@@ -1567,17 +1567,13 @@ SbTime  PythonQtWrapper_SbTime::static_SbTime_zero()
 
 
 
-PythonQtShell_SbVec2d::~PythonQtShell_SbVec2d() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec2d* PythonQtWrapper_SbVec2d::new_SbVec2d()
 { 
-return new PythonQtShell_SbVec2d(); }
+return new SbVec2d(); }
 
 SbVec2d* PythonQtWrapper_SbVec2d::new_SbVec2d(double  x, double  y)
 { 
-return new PythonQtShell_SbVec2d(x, y); }
+return new SbVec2d(x, y); }
 
 double  PythonQtWrapper_SbVec2d::dot(SbVec2d* theWrappedObject, const SbVec2d&  v) const
 {
@@ -1666,17 +1662,13 @@ SbVec2d*  PythonQtWrapper_SbVec2d::setValue(SbVec2d* theWrappedObject, double  x
 
 
 
-PythonQtShell_SbVec2f::~PythonQtShell_SbVec2f() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec2f* PythonQtWrapper_SbVec2f::new_SbVec2f()
 { 
-return new PythonQtShell_SbVec2f(); }
+return new SbVec2f(); }
 
 SbVec2f* PythonQtWrapper_SbVec2f::new_SbVec2f(float  x, float  y)
 { 
-return new PythonQtShell_SbVec2f(x, y); }
+return new SbVec2f(x, y); }
 
 float  PythonQtWrapper_SbVec2f::dot(SbVec2f* theWrappedObject, const SbVec2f&  v) const
 {
@@ -1765,17 +1757,13 @@ SbVec2f*  PythonQtWrapper_SbVec2f::setValue(SbVec2f* theWrappedObject, float  x,
 
 
 
-PythonQtShell_SbVec2s::~PythonQtShell_SbVec2s() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec2s* PythonQtWrapper_SbVec2s::new_SbVec2s()
 { 
-return new PythonQtShell_SbVec2s(); }
+return new SbVec2s(); }
 
 SbVec2s* PythonQtWrapper_SbVec2s::new_SbVec2s(short  x, short  y)
 { 
-return new PythonQtShell_SbVec2s(x, y); }
+return new SbVec2s(x, y); }
 
 int  PythonQtWrapper_SbVec2s::dot(SbVec2s* theWrappedObject, const SbVec2s&  v) const
 {
@@ -1869,21 +1857,17 @@ SbVec2s*  PythonQtWrapper_SbVec2s::setValue(SbVec2s* theWrappedObject, short  x,
 
 
 
-PythonQtShell_SbVec3d::~PythonQtShell_SbVec3d() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec3d* PythonQtWrapper_SbVec3d::new_SbVec3d()
 { 
-return new PythonQtShell_SbVec3d(); }
+return new SbVec3d(); }
 
 SbVec3d* PythonQtWrapper_SbVec3d::new_SbVec3d(SbPlaned&  p0, SbPlaned&  p1, SbPlaned&  p2)
 { 
-return new PythonQtShell_SbVec3d(p0, p1, p2); }
+return new SbVec3d(p0, p1, p2); }
 
 SbVec3d* PythonQtWrapper_SbVec3d::new_SbVec3d(double  x, double  y, double  z)
 { 
-return new PythonQtShell_SbVec3d(x, y, z); }
+return new SbVec3d(x, y, z); }
 
 SbVec3d  PythonQtWrapper_SbVec3d::cross(SbVec3d* theWrappedObject, const SbVec3d&  v) const
 {
@@ -1987,21 +1971,17 @@ SbVec3d*  PythonQtWrapper_SbVec3d::setValue(SbVec3d* theWrappedObject, double  x
 
 
 
-PythonQtShell_SbVec3f::~PythonQtShell_SbVec3f() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec3f* PythonQtWrapper_SbVec3f::new_SbVec3f()
 { 
-return new PythonQtShell_SbVec3f(); }
+return new SbVec3f(); }
 
 SbVec3f* PythonQtWrapper_SbVec3f::new_SbVec3f(SbPlane&  p0, SbPlane&  p1, SbPlane&  p2)
 { 
-return new PythonQtShell_SbVec3f(p0, p1, p2); }
+return new SbVec3f(p0, p1, p2); }
 
 SbVec3f* PythonQtWrapper_SbVec3f::new_SbVec3f(float  x, float  y, float  z)
 { 
-return new PythonQtShell_SbVec3f(x, y, z); }
+return new SbVec3f(x, y, z); }
 
 SbVec3f  PythonQtWrapper_SbVec3f::cross(SbVec3f* theWrappedObject, const SbVec3f&  v) const
 {
@@ -2105,17 +2085,13 @@ SbVec3f*  PythonQtWrapper_SbVec3f::setValue(SbVec3f* theWrappedObject, float  x,
 
 
 
-PythonQtShell_SbVec3s::~PythonQtShell_SbVec3s() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec3s* PythonQtWrapper_SbVec3s::new_SbVec3s()
 { 
-return new PythonQtShell_SbVec3s(); }
+return new SbVec3s(); }
 
 SbVec3s* PythonQtWrapper_SbVec3s::new_SbVec3s(short  x, short  y, short  z)
 { 
-return new PythonQtShell_SbVec3s(x, y, z); }
+return new SbVec3s(x, y, z); }
 
 int  PythonQtWrapper_SbVec3s::dot(SbVec3s* theWrappedObject, const SbVec3s&  v) const
 {
@@ -2209,17 +2185,13 @@ SbVec3s*  PythonQtWrapper_SbVec3s::setValue(SbVec3s* theWrappedObject, short  x,
 
 
 
-PythonQtShell_SbVec4d::~PythonQtShell_SbVec4d() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec4d* PythonQtWrapper_SbVec4d::new_SbVec4d()
 { 
-return new PythonQtShell_SbVec4d(); }
+return new SbVec4d(); }
 
 SbVec4d* PythonQtWrapper_SbVec4d::new_SbVec4d(double  x, double  y, double  z, double  w)
 { 
-return new PythonQtShell_SbVec4d(x, y, z, w); }
+return new SbVec4d(x, y, z, w); }
 
 double  PythonQtWrapper_SbVec4d::dot(SbVec4d* theWrappedObject, const SbVec4d&  v) const
 {
@@ -2313,17 +2285,13 @@ SbVec4d*  PythonQtWrapper_SbVec4d::setValue(SbVec4d* theWrappedObject, double  x
 
 
 
-PythonQtShell_SbVec4f::~PythonQtShell_SbVec4f() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbVec4f* PythonQtWrapper_SbVec4f::new_SbVec4f()
 { 
-return new PythonQtShell_SbVec4f(); }
+return new SbVec4f(); }
 
 SbVec4f* PythonQtWrapper_SbVec4f::new_SbVec4f(float  x, float  y, float  z, float  w)
 { 
-return new PythonQtShell_SbVec4f(x, y, z, w); }
+return new SbVec4f(x, y, z, w); }
 
 float  PythonQtWrapper_SbVec4f::dot(SbVec4f* theWrappedObject, const SbVec4f&  v) const
 {
@@ -2417,13 +2385,9 @@ SbVec4f*  PythonQtWrapper_SbVec4f::setValue(SbVec4f* theWrappedObject, float  x,
 
 
 
-PythonQtShell_SbViewVolume::~PythonQtShell_SbViewVolume() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SbViewVolume* PythonQtWrapper_SbViewVolume::new_SbViewVolume()
 { 
-return new PythonQtShell_SbViewVolume(); }
+return new SbViewVolume(); }
 
 SbRotation  PythonQtWrapper_SbViewVolume::getAlignRotation(SbViewVolume* theWrappedObject, bool  rightAngleOnly) const
 {
@@ -2965,13 +2929,9 @@ void PythonQtWrapper_SoBase::touch(SoBase* theWrappedObject)
 
 
 
-PythonQtShell_SoDB::~PythonQtShell_SoDB() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SoDB* PythonQtWrapper_SoDB::new_SoDB()
 { 
-return new PythonQtShell_SoDB(); }
+return new SoDB(); }
 
 void PythonQtWrapper_SoDB::static_SoDB_addConverter(SoType  fromField, SoType  toField, SoType  converterEngine)
 {
@@ -4193,13 +4153,9 @@ void PythonQtWrapper_SoState::setCacheOpen(SoState* theWrappedObject, bool  flag
 
 
 
-PythonQtShell_SoType::~PythonQtShell_SoType() {
-  PythonQtPrivate* priv = PythonQt::priv();
-  if (priv) { priv->shellClassDeleted(this); }
-}
 SoType* PythonQtWrapper_SoType::new_SoType()
 { 
-return new PythonQtShell_SoType(); }
+return new SoType(); }
 
 SoType  PythonQtWrapper_SoType::static_SoType_badType()
 {

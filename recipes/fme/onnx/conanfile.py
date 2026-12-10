@@ -70,6 +70,8 @@ class ConanRecipe(ConanFile):
         tc.variables["Python_ROOT_DIR"] = python_root
         if self.settings.os == "Windows":
             tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = f"/LIBPATH:{python_root}/libs"
+        elif self.settings.os == "Linux":
+            tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = "-Wl,--exclude-libs,ALL"
         tc.variables["CMAKE_CXX_STANDARD"] = 20
         tc.variables["CMAKE_DEBUG_POSTFIX"] = "_d"
         tc.variables["BUILD_SHARED_LIBS"] = False

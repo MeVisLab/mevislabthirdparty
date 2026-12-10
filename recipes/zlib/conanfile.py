@@ -12,7 +12,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "zlib"
-    version = "1.3.2"
+    version = "1.4"
     homepage = "https://zlib.net"
     license = "Zlib"
     description = "A Massively Spiffy Yet Delicately Unobtrusive Compression Library"
@@ -29,10 +29,10 @@ class ConanRecipe(ConanFile):
 
     def source(self):
         v = Version(self.version)
-        vstr = f"{v.major}.{v.minor}" + ("" if v.patch == 0 else f".{v.patch}")
+        vstr = f"{v.major}.{v.minor}" + ("" if v.patch is None or v.patch == 0 else f".{v.patch}")
         get(
             self,
-            sha256="bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+            sha256="02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
             url=f"https://github.com/madler/zlib/releases/download/v{vstr}/zlib-{vstr}.tar.gz",
             strip_root=True,
         )
@@ -107,10 +107,10 @@ class ConanRecipe(ConanFile):
             set(ZLIB_VERSION_STRING "{self.version}")
             set(ZLIB_VERSION_MAJOR {v.major})
             set(ZLIB_VERSION_MINOR {v.minor})
-            set(ZLIB_VERSION_PATCH {v.patch})
+            set(ZLIB_VERSION_PATCH {v.patch or 0})
             set(ZLIB_VERSION_TWEAK 0)
             set(ZLIB_MAJOR_VERSION {v.major})
             set(ZLIB_MINOR_VERSION {v.minor})
-            set(ZLIB_PATCH_VERSION {v.patch})
+            set(ZLIB_PATCH_VERSION {v.patch or 0})
             """)
         save(self, file, content)

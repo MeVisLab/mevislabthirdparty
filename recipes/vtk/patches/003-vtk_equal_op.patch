@@ -1,8 +1,8 @@
 diff --git a/Wrapping/Python/vtkmodules/util/data_model.py b/Wrapping/Python/vtkmodules/util/data_model.py
-index 1d0a77e..37177e8 100644
+index 6f8f10e..6f7a31e 100644
 --- a/Wrapping/Python/vtkmodules/util/data_model.py
 +++ b/Wrapping/Python/vtkmodules/util/data_model.py
-@@ -741,6 +741,8 @@ class DataSet(object):
+@@ -739,6 +739,8 @@ class DataSet(object):
  
          for attr in self._numpy_attrs:
              if hasattr(self, attr):

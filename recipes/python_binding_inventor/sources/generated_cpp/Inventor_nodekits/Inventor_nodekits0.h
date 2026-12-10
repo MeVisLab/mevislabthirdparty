@@ -265,17 +265,6 @@ SoSFEnum*  py_get_renderCulling(SoInteractionKit* theWrappedObject){ return &the
 
 
 
-class PythonQtShell_SoNodeKit : public SoNodeKit
-{
-public:
-    PythonQtShell_SoNodeKit():SoNodeKit(),_wrapper(nullptr) {};
-
-   ~PythonQtShell_SoNodeKit();
-
-
-  PythonQtInstanceWrapper* _wrapper;
-};
-
 class PythonQtWrapper_SoNodeKit : public QObject
 { Q_OBJECT
 public:

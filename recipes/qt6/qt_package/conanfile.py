@@ -23,9 +23,6 @@ class QtTestPackage:
     def package_id(self):
         self.info.python_requires.recipe_revision_mode()
 
-    def system_requirements(self):
-        pass
-
     def requirements(self):
         self.requires(self.tested_reference_str)
 
@@ -58,6 +55,7 @@ class QtPackage:
 
     _qtdata = None
     qt_feature = None
+    hide_static_dependency_symbols = True
 
     def init(self):
         data = load(self, os.path.join(self.python_requires["qt_package"].path, "qt.json"))
@@ -77,9 +75,6 @@ class QtPackage:
 
     def layout(self):
         cmake_layout(self, src_folder="src")
-
-    def system_requirements(self):
-        pass
 
     def requirements(self):
         if self.name != "qtbase":
@@ -146,6 +141,10 @@ class QtPackage:
             tc.cache_variables["CMAKE_INSTALL_LIBDIR"] = "lib"  # TODO stb: really needed?
             # TODO: needed until this is fixed: https://github.com/conan-io/conan/issues/12012
             tc.cache_variables["CMAKE_TRY_COMPILE_CONFIGURATION"] = str(self.settings.build_type)
+
+        if self.settings.os == "Linux" and self.hide_static_dependency_symbols:
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
+            tc.variables["CMAKE_MODULE_LINKER_FLAGS_INIT"] = "-Wl,--exclude-libs,ALL"
 
         tc.generate()
 

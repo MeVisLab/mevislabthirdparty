@@ -1,5 +1,4 @@
 from conan import ConanFile
-from conan.tools.system import package_manager
 
 required_conan_version = ">=2.32.0"
 
@@ -40,6 +39,7 @@ class ConanRecipe(ConanFile):
             "libudev.so.1",
         ],
     }
+    hide_static_dependency_symbols = False
     qt_feature = {
         "qtpdf_build": False,
         "qtpdf_quick_build": False,
@@ -90,10 +90,7 @@ class ConanRecipe(ConanFile):
         if self.settings.os == "Linux":
             self.qt_feature["webengine_ozone_x11"] = True
             self.qt_feature["webengine_system_alsa"] = True
-
-    def system_requirements(self):
-        apt = package_manager.Apt(self)
-        apt.install(["libcups2-dev", "libudev-dev", "libgbm-dev", "libxshmfence-dev"], update=True)
+            self.qt_feature["webengine_system_re2"] = True
 
     def requirements(self):
         super().requirements()
@@ -105,6 +102,7 @@ class ConanRecipe(ConanFile):
         self.requires("libxml2/[>=2.11.4]")
         self.requires("libxslt/[>=1.1.38]")
         # self.requires("minizip/[>=1.2.11]")   # TODO MLAB-2790
-        # self.requires("re2/[>=20231101]")     # TODO MLAB-2790
         # self.requires("snappy/[>=1.1.10]")    # TODO MLAB-2790
         # self.requires("zlib/[>=1.2.11]")      # TODO MLAB-2790
+        if self.settings.os == "Linux":
+            self.requires("re2/[>=20231101]")

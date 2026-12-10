@@ -12,7 +12,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "grpcio"
-    version = "1.84.0"
+    version = "1.84.4"
     homepage = "https://grpc.io"
     description = "HTTP/2-based RPC framework for Python"
     license = "Apache-2.0"
@@ -40,7 +40,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="17a4d25717f4871eb71cfdf191f7491f66a59c8ebc782ab53d52fcbfc478959f",
+            sha256="2c4f0364004aa8da40a9c2c7b23967c7e9fe67248d4fef77b7e202fa56be08d5",
             url=f"https://github.com/grpc/grpc/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )
@@ -127,7 +127,7 @@ class ConanRecipe(ConanFile):
                 "-std=c++20 -fvisibility=hidden -fno-wrapv -fno-exceptions"
                 + (" -UNDEBUG" if self.settings.build_type == "Debug" else ""),
             )
-            flags.extend(["-lpthread", "-static-libgcc"])
+            flags.extend(["-lpthread", "-static-libgcc", "-Wl,--exclude-libs,ALL"])
 
         if self.settings.os == "Windows":
             env.define("GRPC_PYTHON_LDFLAGS", " ".join(f'"{flag}"' for flag in flags))

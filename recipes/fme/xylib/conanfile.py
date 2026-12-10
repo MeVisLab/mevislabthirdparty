@@ -55,6 +55,8 @@ class ConanRecipe(ConanFile):
         boost_info = self.dependencies["boost"].cpp_info
         tc.variables["BOOST_INCLUDEDIR"] = ";".join([d.replace("\\", "/") for d in boost_info.includedirs])
         tc.variables["BOOST_LIBRARYDIR"] = ";".join([d.replace("\\", "/") for d in boost_info.libdirs])
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
         cd = CMakeDeps(self)

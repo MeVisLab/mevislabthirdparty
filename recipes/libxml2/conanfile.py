@@ -52,6 +52,8 @@ class ConanRecipe(ConanFile):
         tc.variables["LIBXML2_WITH_PROGRAMS"] = True
         tc.variables["LIBXML2_WITH_PYTHON"] = False
         tc.variables["LIBXML2_WITH_TESTS"] = False
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
         tc = CMakeDeps(self)
         tc.generate()

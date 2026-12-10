@@ -25,6 +25,7 @@ class ConanRecipe(ConanFile):
         self.requires("eigen/[>=3.3.9]", transitive_headers=True)
         self.requires("flann/[>=1.9.1]", transitive_headers=True)
         self.requires("glew/[>=2.0.0]")
+        self.requires("kissfft/[>=131.1.0]", transitive_headers=True)
         self.requires("libpng/[>=1.6.37]")
         self.requires("qhull/[>=8.0.2]")
         # self.requires("vtk/[>=7.1.1]")
@@ -43,6 +44,13 @@ class ConanRecipe(ConanFile):
         patch(self, patch_file="patches/001-boost_no_mpi.patch")
         patch(self, patch_file="patches/002-find_eigen_version.patch")
         patch(self, patch_file="patches/003-eigen_alignment.patch")
+        patch(
+            self,
+            patch_file="patches/004-kissfft.patch",
+            patch_description="Use the kissfft package instead of the bundled copy",
+        )
+        rmdir(self, os.path.join(self.source_folder, "common", "include", "pcl", "common", "fft"))
+        rmdir(self, os.path.join(self.source_folder, "common", "src", "fft"))
         replace_in_file(
             self,
             os.path.join(self.source_folder, "CMakeLists.txt"),
@@ -77,6 +85,8 @@ class ConanRecipe(ConanFile):
         tc.variables["WITH_PCAP"] = False
         tc.variables["WITH_OPENGL"] = True
 
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
         cd = CMakeDeps(self)

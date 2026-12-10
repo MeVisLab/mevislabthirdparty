@@ -60,6 +60,8 @@ class ConanRecipe(ConanFile):
         tc.variables["HDF5_INSTALL_INCLUDE_DIR"] = "include/hdf5"
         tc.variables["HDF5_NO_PACKAGES"] = True
         tc.variables["HDF5_USE_FOLDERS"] = False
+        if self.settings.os == "Linux":
+            tc.extra_sharedlinkflags.append("-Wl,--exclude-libs,ALL")
         tc.generate()
 
     def build(self):

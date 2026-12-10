@@ -19,7 +19,7 @@ template<class T> void SoNodeSetInstanceWrapperOnShell(void* object, PythonQtIns
 void PythonQt_init_InventorNodekits(PyObject* module) {
 PythonQt::priv()->registerCPPClass("SoBaseKit", "SoNode", "InventorNodekits", PythonQtCreateObject<PythonQtWrapper_SoBaseKit>, SoNodeSetInstanceWrapperOnShell<PythonQtShell_SoBaseKit>, module, 0);
 PythonQt::priv()->registerCPPClass("SoInteractionKit", "SoBaseKit", "InventorNodekits", PythonQtCreateObject<PythonQtWrapper_SoInteractionKit>, SoNodeSetInstanceWrapperOnShell<PythonQtShell_SoInteractionKit>, module, 0);
-PythonQt::priv()->registerCPPClass("SoNodeKit", "", "InventorNodekits", PythonQtCreateObject<PythonQtWrapper_SoNodeKit>, PythonQtSetInstanceWrapperOnShell<PythonQtShell_SoNodeKit>, module, 0);
+PythonQt::priv()->registerCPPClass("SoNodeKit", "", "InventorNodekits", PythonQtCreateObject<PythonQtWrapper_SoNodeKit>, nullptr, module, 0);
 
 
 }

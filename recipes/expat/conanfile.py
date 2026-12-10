@@ -8,7 +8,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "expat"
-    version = "2.9.0"
+    version = "2.11.0"
     homepage = "https://libexpat.github.io"
     description = "Fast stream-oriented XML parser library"
     license = "MIT"
@@ -25,7 +25,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="1e6371862cc31999b368c3b89b49994f0677e1bab5f1b2b85ae3741f5d803051",
+            sha256="61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
             url=f"https://github.com/libexpat/libexpat/releases/download/R_{self.version.replace('.', '_')}/expat-{self.version}.tar.xz",
             strip_root=True,
         )

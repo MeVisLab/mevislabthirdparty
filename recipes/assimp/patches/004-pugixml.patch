@@ -1,0 +1,21 @@
+diff --git a/code/CMakeLists.txt b/code/CMakeLists.txt
+--- a/code/CMakeLists.txt
++++ b/code/CMakeLists.txt
+@@ -1115,16 +1115,8 @@
+ # pugixml
+ IF(ASSIMP_HUNTER_ENABLED)
+   hunter_add_package(pugixml)
+-  find_package(pugixml CONFIG REQUIRED)
+-ELSEIF(NOT TARGET pugixml::pugixml)
+-  SET( Pugixml_SRCS
+-    ../contrib/pugixml/src/pugiconfig.hpp
+-    ../contrib/pugixml/src/pugixml.cpp
+-    ../contrib/pugixml/src/pugixml.hpp
+-  )
+-  INCLUDE_DIRECTORIES("../contrib/pugixml/src")
+-  SOURCE_GROUP( Contrib\\Pugixml FILES ${Pugixml_SRCS})
+ ENDIF()
++find_package(pugixml CONFIG REQUIRED)
+ 
+ # utf8
+ IF(ASSIMP_HUNTER_ENABLED)

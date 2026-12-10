@@ -1,0 +1,15 @@
+diff --git a/contrib/minizip/CMakeLists.txt b/contrib/minizip/CMakeLists.txt
+index e45a8a9..78eb5a6 100644
+--- a/contrib/minizip/CMakeLists.txt
++++ b/contrib/minizip/CMakeLists.txt
+@@ -178,8 +178,8 @@ if(MINIZIP_BUILD_SHARED)
+     else(CYGWIN)
+         set_target_properties(${ZLIB_CONTRIB_PREFIX}libminizip
+             PROPERTIES
+-                SOVERSION ${zlib_VERSION_MAJOR}
+-                VERSION ${INSTALL_VERSION})
++                SOVERSION ${minizip_VERSION_MAJOR}
++                VERSION ${minizip_VERSION})
+     endif(CYGWIN)
+ 
+     set_target_properties(${ZLIB_CONTRIB_PREFIX}libminizip

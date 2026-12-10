@@ -18,7 +18,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "python"
-    version = "3.13.16"
+    version = "3.13.18"
     homepage = "https://www.python.org"
     description = "An interpreted, interactive, object-oriented programming language"
     license = "Python-2.0"
@@ -47,6 +47,7 @@ class ConanRecipe(ConanFile):
             "libtinfow.so.6",       # required by readline/curses - provides terminal capability information (colors, cursor movement)
             "libuuid.so.1",         # required by the _uuid module - used for UUID generation via libuuid (uuid.uuid1(), uuid.uuid4())
         ],
+        "rpath.exclude": ["lib/python*/lib-dynload/*.so"],
     }
     # fmt: on
 
@@ -71,7 +72,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="cfac63bddf956deafb1172ca131ae5dcaafd6f95056086e233fca205593ed427",
+            sha256="99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a",
             url=f"https://www.python.org/ftp/python/{self.version}/Python-{self.version}.tgz",
             strip_root=True,
         )
@@ -123,6 +124,7 @@ class ConanRecipe(ConanFile):
             env.generate(scope="build")
             tc = AutotoolsToolchain(self, prefix=self.package_folder)
             tc.configure_args.append("--enable-shared")
+            tc.configure_args.append("--without-static-libpython")
             tc.configure_args.append("--with-computed-gotos")
             tc.configure_args.append("--with-ensurepip=yes")
             env = tc.environment()
@@ -130,7 +132,7 @@ class ConanRecipe(ConanFile):
             if self.settings.os == "Linux":
                 libffi_info = self.dependencies["libffi"].cpp_info
                 tc.extra_cflags = ["-I" + libffi_info.includedirs[0]]
-                tc.extra_ldflags = ["-L" + libffi_info.libdirs[0]]
+                tc.extra_ldflags = ["-L" + libffi_info.libdirs[0], "-Wl,--exclude-libs,ALL"]
             # for the install step:
             env.define("LD_LIBRARY_PATH", os.path.join(self.package_folder, "lib"))
             env.define("DYLD_LIBRARY_PATH", os.path.join(self.package_folder, "lib"))

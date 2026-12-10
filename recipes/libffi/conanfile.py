@@ -8,7 +8,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "libffi"
-    version = "3.8.0"
+    version = "3.8.2"
     homepage = "https://sourceware.org/libffi/"
     description = "A portable foreign-function interface library"
     license = "MIT"
@@ -26,7 +26,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="7da3e2d9a171eb0a038f592ecad3ff2bb2550f3496d87b3b29ad0cf4430c0db4",
+            sha256="a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92",
             url=f"https://github.com/libffi/libffi/releases/download/v{self.version}/libffi-{self.version}.tar.gz",
             strip_root=True,
         )

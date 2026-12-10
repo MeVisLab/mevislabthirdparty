@@ -12,7 +12,7 @@ required_conan_version = ">=2.32.0"
 
 class ConanRecipe(ConanFile):
     name = "pyzmq"
-    version = "27.2.0"
+    version = "27.3.0"
     homepage = "https://zguide.zeromq.org/"
     description = "Lightweight and super-fast messaging library built on top of the ZeroMQ library"
     license = ["BSD-3-Clause", "LGPL-3.0"]
@@ -38,7 +38,7 @@ class ConanRecipe(ConanFile):
     def source(self):
         get(
             self,
-            sha256="25f91f9ea7c0b4a4c1884379463006a383516a47c49c197aba8c5ae67fd3678a",
+            sha256="066046ea142ae42d18887de9c6925a6e6d6167cfd8d82ea16dfd399d570bf8c8",
             url=f"https://github.com/zeromq/pyzmq/archive/refs/tags/v{self.version}.tar.gz",
             strip_root=True,
         )
